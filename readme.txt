@@ -4,7 +4,7 @@ Tags: e-commerce, full-site-editing, custom-menu, editor-style, featured-images,
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.10.1
+Stable tag: 1.11.0
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,9 @@ remove either one in the Site Editor.
 4. Install and activate WooCommerce for store functionality.
 
 == Changelog ==
+
+= 1.11.0 =
+* Added: the theme adds its `winespring/` pattern prefix to Waygate's `waygate_pattern_prefixes` filter, so the Waygate page builder offers the theme's page patterns when assembling draft pages. No-op without the plugin.
 
 = 1.10.1 =
 * Tested: confirmed compatible with WordPress 7.2 — verified on the demo subsite (demo.imagewize.test/winespring/) running 7.2-RC3 with WooCommerce active: all templates and patterns render and validate cleanly, the WooCommerce block templates work in the Site Editor and on the front end, and all style variations register.

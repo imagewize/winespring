@@ -5,6 +5,8 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-06
+
 ### Added
 - **Waygate pattern prefixes.** The theme now adds `winespring/` to the
   [`waygate_pattern_prefixes`](https://github.com/imagewize/waygate) filter, so Waygate offers the
