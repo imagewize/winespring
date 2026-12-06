@@ -5,6 +5,11 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 
 ## [Unreleased]
 
+### Added
+- **Waygate pattern prefixes.** The theme now adds `winespring/` to the
+  [`waygate_pattern_prefixes`](https://github.com/imagewize/waygate) filter, so Waygate offers the
+  theme's page patterns when assembling draft pages. No-op without the plugin.
+
 ## [1.10.1] - 2026-11-26
 
 ### Changed
