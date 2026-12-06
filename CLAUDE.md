@@ -28,7 +28,7 @@ checkout was added here because the rename action's push otherwise fails with a 
 
 **Why a small, curated set of patterns:** reusable logic lives in Aludra's `aludra/*` blocks, which keeps
 this theme's surface area small. Prefer a **style variation** (`styles/*.json`) over more patterns for
-new looks. The theme ships five page patterns, all in the `winespring-pages` category (registered in
+new looks. The theme ships six page patterns, all in the `winespring-pages` category (registered in
 `functions.php`), so a fresh install has a working front page and the standard content pages, and so the
 wp.org theme preview has patterns to show:
 
@@ -40,6 +40,9 @@ wp.org theme preview has patterns to show:
   `product_cat` slugs). It is registered only when WooCommerce is active
   (`winespring_maybe_unregister_store_home_pattern()` in `functions.php`), since pattern files otherwise
   register themselves and would insert unsupported blocks.
+- `winespring/home-shop` (**Shop Home**): the general-purpose alternative store front page — hero with a
+  product mosaic and mini-cart, category tiles, best sellers, promos and reviews, using bundled SVG product
+  art. Same WooCommerce-only registration as `home-store`.
 
 Keep the set small: add vertical-specific page patterns on a branch, not as a growing library. The
 pattern-validation harness (`@imwz/wp-pattern-sentinel`, `npm run validate`) covers all of them — see
@@ -126,7 +129,7 @@ Project-specific code review rules (for the `/code-review` skill or Vibe) live i
 
 ### Pattern validation
 
-Winespring ships five patterns (see "Why a small, curated set of patterns" above) and carries the
+Winespring ships six patterns (see "Why a small, curated set of patterns" above) and carries the
 `@imwz/wp-pattern-sentinel` harness in `package.json` for them and for forks that add a `patterns/` directory.
 `wp pattern validate`'s PHP `parse_blocks()` pass does **not** run Gutenberg's JavaScript `save()`
 function — issues only the JS serializer produces (class-ordering, attribute defaults like a

@@ -66,6 +66,24 @@ function winespring_register_pattern_categories() {
 add_action( 'init', __NAMESPACE__ . '\winespring_register_pattern_categories' );
 
 /**
+ * Offer the theme's patterns to the Waygate page builder.
+ *
+ * Waygate assembles draft pages from a theme's registered patterns, but only
+ * offers slugs whose prefix is on its `waygate_pattern_prefixes` list. Adding
+ * `winespring/` here makes the page patterns available under Tools → Waygate.
+ * The filter is a no-op when the plugin is inactive.
+ *
+ * @param string[] $prefixes Pattern slug prefixes Waygate offers.
+ * @return string[] Prefixes including `winespring/`.
+ */
+function winespring_waygate_pattern_prefixes( $prefixes ) {
+	$prefixes[] = 'winespring/';
+
+	return array_values( array_unique( $prefixes ) );
+}
+add_filter( 'waygate_pattern_prefixes', __NAMESPACE__ . '\winespring_waygate_pattern_prefixes' );
+
+/**
  * Enqueue theme styles.
  */
 function winespring_enqueue_styles() {

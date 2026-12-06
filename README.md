@@ -105,6 +105,13 @@ winespring/
 
 The Aludra mega-menu block requires its host theme to register a `menu` template part area. Winespring does this in `functions.php` via the `default_wp_template_part_areas` filter, so mega menu template parts created in the Site Editor appear under **Appearance → Editor → Patterns → Template Parts → Menus**.
 
+## Theme Integration for Waygate
+
+When the [Waygate](https://github.com/imagewize/waygate) page builder is active, Winespring adds its
+`winespring/` pattern prefix to the `waygate_pattern_prefixes` filter in `functions.php`, so Waygate can
+assemble draft pages from the theme's own patterns (`home-core`, `page-about`, `page-contact`, `page-faq`,
+plus `home-store` and `home-shop` when WooCommerce is active). The filter is a no-op when the plugin is inactive.
+
 ## Development
 
 ```bash
