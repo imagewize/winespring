@@ -110,7 +110,7 @@ The Aludra mega-menu block requires its host theme to register a `menu` template
 When the [Waygate](https://github.com/imagewize/waygate) page builder is active, Winespring adds its
 `winespring/` pattern prefix to the `waygate_pattern_prefixes` filter in `functions.php`, so Waygate can
 assemble draft pages from the theme's own patterns (`home-core`, `page-about`, `page-contact`, `page-faq`,
-and the store patterns when WooCommerce is active). The filter is a no-op when the plugin is inactive.
+plus `home-store` and `home-shop` when WooCommerce is active). The filter is a no-op when the plugin is inactive.
 
 ## Development
 

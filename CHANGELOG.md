@@ -10,7 +10,8 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 ### Added
 - **Waygate pattern prefixes.** The theme now adds `winespring/` to the
   [`waygate_pattern_prefixes`](https://github.com/imagewize/waygate) filter, so Waygate offers the
-  theme's page patterns when assembling draft pages. No-op without the plugin.
+  theme's patterns (`home-core`, `page-about`, `page-contact`, `page-faq`, and `home-store` / `home-shop`
+  when WooCommerce is active) when assembling draft pages. No-op without the plugin.
 
 ## [1.10.1] - 2026-11-26
 
