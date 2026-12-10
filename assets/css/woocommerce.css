@@ -72,6 +72,35 @@
 	z-index: 2;
 }
 
+/*
+ * Single-product template variants (Product → Template in the editor). The
+ * first columns block carries `winespring-pdp` plus one modifier. Sticky only
+ * applies when the columns sit side by side (≥782px), and a column needs
+ * `align-self: flex-start` or it stretches to full height and has nothing to
+ * stick within.
+ */
+@media (min-width: 782px) {
+	.winespring-pdp--sticky-gallery > .wp-block-column:first-child,
+	.winespring-pdp--wide-gallery > .wp-block-column:last-child {
+		align-self: flex-start;
+		position: sticky;
+		top: var(--wp--preset--spacing--large);
+	}
+}
+
+/* WooCommerce caps the gallery block at 512px; the wide variant lifts the cap. */
+.woocommerce .winespring-pdp--wide-gallery .wp-block-woocommerce-product-image-gallery {
+	max-width: none;
+}
+
+/* Admin bar pushes the viewport top down by 32px. */
+@media (min-width: 782px) {
+	.admin-bar .winespring-pdp--sticky-gallery > .wp-block-column:first-child,
+	.admin-bar .winespring-pdp--wide-gallery > .wp-block-column:last-child {
+		top: calc(var(--wp--preset--spacing--large) + 32px);
+	}
+}
+
 /* -------------------------------------------------------------------------
  * 3. Prices
  * ------------------------------------------------------------------------- */
