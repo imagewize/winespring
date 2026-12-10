@@ -11,6 +11,10 @@ All notable changes to Winespring are documented in this file. Winespring was cr
   *Product (Wide Gallery)* gives the gallery 60% of the width and pins the buy box instead. Both reuse
   the default layout, so the base `single-product` template is unchanged. Sticky applies from 782px up
   and accounts for the admin bar; the wide variant lifts WooCommerce's 512px gallery cap.
+- **Product (Slider Gallery) template.** Same 60/40 layout as the wide variant, but the gallery is
+  Aludra's `aludra/product-gallery` block: a slider with Prev / Next controls, a counter and
+  thumbnails. Without Aludra active a `render_block` fallback prints the standard WooCommerce gallery
+  instead, so the page never loses its images. Needs the Aludra release that adds the block.
 
 ## [1.11.0] - 2026-12-06
 
