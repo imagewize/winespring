@@ -81,7 +81,8 @@
  */
 @media (min-width: 782px) {
 	.winespring-pdp--sticky-gallery > .wp-block-column:first-child,
-	.winespring-pdp--wide-gallery > .wp-block-column:last-child {
+	.winespring-pdp--wide-gallery > .wp-block-column:last-child,
+	.winespring-pdp--slider-gallery > .wp-block-column:last-child {
 		align-self: flex-start;
 		position: sticky;
 		top: var(--wp--preset--spacing--large);
@@ -89,14 +90,16 @@
 }
 
 /* WooCommerce caps the gallery block at 512px; the wide variant lifts the cap. */
-.woocommerce .winespring-pdp--wide-gallery .wp-block-woocommerce-product-image-gallery {
+.woocommerce .winespring-pdp--wide-gallery .wp-block-woocommerce-product-image-gallery,
+.woocommerce .winespring-pdp--slider-gallery .wp-block-woocommerce-product-image-gallery {
 	max-width: none;
 }
 
 /* Admin bar pushes the viewport top down by 32px. */
 @media (min-width: 782px) {
 	.admin-bar .winespring-pdp--sticky-gallery > .wp-block-column:first-child,
-	.admin-bar .winespring-pdp--wide-gallery > .wp-block-column:last-child {
+	.admin-bar .winespring-pdp--wide-gallery > .wp-block-column:last-child,
+	.admin-bar .winespring-pdp--slider-gallery > .wp-block-column:last-child {
 		top: calc(var(--wp--preset--spacing--large) + 32px);
 	}
 }

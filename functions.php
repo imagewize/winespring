@@ -274,3 +274,35 @@ function winespring_maybe_unregister_store_home_pattern() {
 	}
 }
 add_action( 'init', __NAMESPACE__ . '\winespring_maybe_unregister_store_home_pattern', 999 );
+
+/**
+ * Fall back to the WooCommerce gallery when Aludra is inactive.
+ *
+ * The Slider Gallery product template uses `aludra/product-gallery`. Without
+ * the plugin that block is unregistered and renders nothing, which would leave
+ * the product page without images, so render the core gallery in its place.
+ *
+ * @param string $block_content The rendered block content.
+ * @param array  $parsed_block  The parsed block.
+ * @return string
+ */
+function winespring_product_gallery_fallback( $block_content, $parsed_block ) {
+	if ( 'aludra/product-gallery' !== ( $parsed_block['blockName'] ?? '' ) ) {
+		return $block_content;
+	}
+
+	if ( \WP_Block_Type_Registry::get_instance()->is_registered( 'aludra/product-gallery' ) ) {
+		return $block_content;
+	}
+
+	return render_block(
+		array(
+			'blockName'    => 'woocommerce/product-image-gallery',
+			'attrs'        => array(),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			'innerContent' => array(),
+		)
+	);
+}
+add_filter( 'render_block', __NAMESPACE__ . '\winespring_product_gallery_fallback', 10, 2 );
