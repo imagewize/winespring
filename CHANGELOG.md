@@ -7,10 +7,12 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 
 ### Added
 - **Per-product single-product templates.** Two new templates appear under Product → Template in the
-  editor: *Product (Sticky Gallery)* pins the image column while the buy box scrolls, and
-  *Product (Wide Gallery)* gives the gallery 60% of the width and pins the buy box instead. Both reuse
-  the default layout, so the base `single-product` template is unchanged. Sticky applies from 782px up
-  and accounts for the admin bar; the wide variant lifts WooCommerce's 512px gallery cap.
+  editor: *Product (Sticky Buy Box)* keeps the standard 50/50 layout and pins the buy box while the
+  gallery scrolls past, and *Product (Wide Gallery)* gives the gallery 60% of the width and pins the
+  buy box as well. Both reuse the default layout, so the base `single-product` template is unchanged.
+  The buy box is the column that sticks because it is the shorter one; a sticky column only moves while
+  its neighbour is taller. Sticky applies from 782px up and accounts for the admin bar; the wide variant
+  lifts WooCommerce's 512px gallery cap.
 - **Product (Slider Gallery) template.** Same 60/40 layout as the wide variant, but the gallery is
   Aludra's `aludra/product-gallery` block: a slider with Prev / Next controls, a counter and
   thumbnails. Without Aludra active a `render_block` fallback prints the standard WooCommerce gallery
