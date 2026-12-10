@@ -5,6 +5,13 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 
 ## [Unreleased]
 
+### Added
+- **Per-product single-product templates.** Two new templates appear under Product → Template in the
+  editor: *Product (Sticky Gallery)* pins the image column while the buy box scrolls, and
+  *Product (Wide Gallery)* gives the gallery 60% of the width and pins the buy box instead. Both reuse
+  the default layout, so the base `single-product` template is unchanged. Sticky applies from 782px up
+  and accounts for the admin bar; the wide variant lifts WooCommerce's 512px gallery cap.
+
 ## [1.11.0] - 2026-12-06
 
 ### Added

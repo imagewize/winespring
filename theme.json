@@ -264,7 +264,9 @@
 	},
 	"customTemplates": [
 		{ "name": "page-with-title", "title": "Page With Title", "postTypes": [ "page" ] },
-		{ "name": "page-dark-header", "title": "Page (Dark Header)", "postTypes": [ "page" ] }
+		{ "name": "page-dark-header", "title": "Page (Dark Header)", "postTypes": [ "page" ] },
+		{ "name": "single-product-sticky-gallery", "title": "Product (Sticky Gallery)", "postTypes": [ "product" ] },
+		{ "name": "single-product-wide-gallery", "title": "Product (Wide Gallery)", "postTypes": [ "product" ] }
 	],
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
