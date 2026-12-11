@@ -3,7 +3,7 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
-## [Unreleased]
+## [1.12.0] - 2026-12-11
 
 ### Added
 - **Per-product single-product templates.** Two new templates appear under Product → Template in the
@@ -16,7 +16,7 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 - **Product (Slider Gallery) template.** Same 60/40 layout as the wide variant, but the gallery is
   Aludra's `aludra/product-gallery` block: a slider with Prev / Next controls, a counter and
   thumbnails. Without Aludra active a `render_block` fallback prints the standard WooCommerce gallery
-  instead, so the page never loses its images. Needs the Aludra release that adds the block.
+  instead, so the page never loses its images. Needs Aludra 2.46.0 or later for the block.
 
 ## [1.11.0] - 2026-12-06
 
