@@ -4,7 +4,7 @@ Tags: e-commerce, full-site-editing, custom-menu, editor-style, featured-images,
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,9 @@ remove either one in the Site Editor.
 4. Install and activate WooCommerce for store functionality.
 
 == Changelog ==
+
+= 1.12.0 =
+* Added: three single-product templates, chosen per product under Product > Template in the editor. Product (Sticky Buy Box) pins the buy box while the gallery scrolls past, Product (Wide Gallery) gives the gallery 60% of the width with the buy box pinned, and Product (Slider Gallery) uses Aludra's Product Gallery block (Aludra 2.46.0 or later) for a slider with Prev / Next controls. Without Aludra the Slider Gallery template falls back to the standard WooCommerce gallery.
 
 = 1.11.0 =
 * Added: the theme adds its `winespring/` pattern prefix to Waygate's `waygate_pattern_prefixes` filter, so the Waygate page builder offers the theme's page patterns when assembling draft pages. No-op without the plugin.

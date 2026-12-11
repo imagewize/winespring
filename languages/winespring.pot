@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Winespring 1.9.0\n"
+"Project-Id-Version: Winespring 1.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/winespring\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T09:38:46+00:00\n"
+"POT-Creation-Date: 2026-12-11T00:29:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: winespring\n"
@@ -52,11 +52,11 @@ msgstr ""
 msgid "Winespring Pages"
 msgstr ""
 
-#: functions.php:231
+#: functions.php:249
 msgid "Add to Cart + Options"
 msgstr ""
 
-#: functions.php:232
+#: functions.php:250
 msgid "Add to cart layouts for each product type."
 msgstr ""
 
@@ -95,6 +95,7 @@ msgid "Low stock"
 msgstr ""
 
 #: inc/store-features.php:106
+#: patterns/home-shop.php:162
 msgid "New"
 msgstr ""
 
@@ -117,7 +118,7 @@ msgid "Read the journal"
 msgstr ""
 
 #: patterns/home-core.php:22
-#: patterns/home-store.php:156
+#: patterns/home-store.php:158
 msgid "New arrivals"
 msgstr ""
 
@@ -162,7 +163,7 @@ msgid "Nothing to show yet."
 msgstr ""
 
 #: patterns/home-core.php:126
-#: patterns/home-store.php:361
+#: patterns/home-store.php:383
 msgid "Our story"
 msgstr ""
 
@@ -172,6 +173,277 @@ msgstr ""
 
 #: patterns/home-core.php:138
 msgid "Ready when you are"
+msgstr ""
+
+#: patterns/home-shop.php
+msgctxt "Pattern title"
+msgid "Shop Home"
+msgstr ""
+
+#: patterns/home-shop.php
+msgctxt "Pattern description"
+msgid "A general-purpose WooCommerce front page: hero with a product mosaic and mini cart, trust bar, category tiles, best sellers, promotions, reviews and a closing call to action. Registered only when WooCommerce is active."
+msgstr ""
+
+#: patterns/home-shop.php:28
+msgid "Your products, front and centre."
+msgstr ""
+
+#: patterns/home-shop.php:32
+msgid "Browse by category, check out in a few clicks, and get free shipping over $75."
+msgstr ""
+
+#: patterns/home-shop.php:37
+msgid "Shop new arrivals"
+msgstr ""
+
+#: patterns/home-shop.php:41
+msgid "See what’s on sale"
+msgstr ""
+
+#: patterns/home-shop.php:46
+msgid "Fast checkout, free shipping over $75 and 30-day returns"
+msgstr ""
+
+#: patterns/home-shop.php:56
+msgid "Save 25%"
+msgstr ""
+
+#: patterns/home-shop.php:71
+msgid "Your cart"
+msgstr ""
+
+#: patterns/home-shop.php:75
+msgid "2 items"
+msgstr ""
+
+#: patterns/home-shop.php:91
+msgid "Arc table lamp"
+msgstr ""
+
+#: patterns/home-shop.php:95
+msgid "Terracotta"
+msgstr ""
+
+#: patterns/home-shop.php:101
+msgid "$67"
+msgstr ""
+
+#: patterns/home-shop.php:117
+msgid "Stoneware mug"
+msgstr ""
+
+#: patterns/home-shop.php:121
+msgid "Moss, 350 ml"
+msgstr ""
+
+#: patterns/home-shop.php:127
+msgid "$18"
+msgstr ""
+
+#: patterns/home-shop.php:132
+msgid "Free shipping unlocked"
+msgstr ""
+
+#: patterns/home-shop.php:141
+msgid "Subtotal"
+msgstr ""
+
+#: patterns/home-shop.php:145
+msgid "$85"
+msgstr ""
+
+#: patterns/home-shop.php:151
+msgid "Checkout"
+msgstr ""
+
+#: patterns/home-shop.php:176
+msgid "Best seller"
+msgstr ""
+
+#: patterns/home-shop.php:201
+msgid "Free shipping over $75"
+msgstr ""
+
+#: patterns/home-shop.php:211
+#: patterns/home-store.php:51
+#: patterns/home-store.php:94
+msgid "30-day returns"
+msgstr ""
+
+#: patterns/home-shop.php:221
+#: patterns/home-store.php:114
+msgid "Secure checkout"
+msgstr ""
+
+#: patterns/home-shop.php:231
+msgid "Replies within a day"
+msgstr ""
+
+#: patterns/home-shop.php:241
+#: patterns/home-store.php:124
+msgid "Shop by category"
+msgstr ""
+
+#: patterns/home-shop.php:245
+msgid "All categories →"
+msgstr ""
+
+#: patterns/home-shop.php:258
+msgid "Home & living"
+msgstr ""
+
+#: patterns/home-shop.php:262
+msgid "214 products"
+msgstr ""
+
+#: patterns/home-shop.php:274
+msgid "Bags"
+msgstr ""
+
+#: patterns/home-shop.php:278
+msgid "58 products"
+msgstr ""
+
+#: patterns/home-shop.php:290
+#: patterns/home-shop.php:373
+msgid "Electronics"
+msgstr ""
+
+#: patterns/home-shop.php:294
+msgid "131 products"
+msgstr ""
+
+#: patterns/home-shop.php:306
+msgid "Accessories"
+msgstr ""
+
+#: patterns/home-shop.php:310
+msgid "77 products"
+msgstr ""
+
+#: patterns/home-shop.php:322
+#: patterns/home-shop.php:377
+msgid "Gifts"
+msgstr ""
+
+#: patterns/home-shop.php:326
+msgid "64 products"
+msgstr ""
+
+#: patterns/home-shop.php:338
+msgid "Footwear"
+msgstr ""
+
+#: patterns/home-shop.php:342
+msgid "96 products"
+msgstr ""
+
+#: patterns/home-shop.php:351
+#: patterns/home-store.php:227
+msgid "Best sellers"
+msgstr ""
+
+#: patterns/home-shop.php:355
+msgid "View all products →"
+msgstr ""
+
+#: patterns/home-shop.php:361
+msgid "All"
+msgstr ""
+
+#: patterns/home-shop.php:365
+msgid "Home"
+msgstr ""
+
+#: patterns/home-shop.php:369
+msgid "Fashion"
+msgstr ""
+
+#: patterns/home-shop.php:404
+#: patterns/home-store.php:265
+msgid "No products yet. Add some in WooCommerce to fill this band."
+msgstr ""
+
+#: patterns/home-shop.php:421
+msgid "Up to 40% off the winter sale"
+msgstr ""
+
+#: patterns/home-shop.php:425
+msgid "Prices drop on home, fashion and tech until Sunday."
+msgstr ""
+
+#: patterns/home-shop.php:430
+msgid "Shop the sale"
+msgstr ""
+
+#: patterns/home-shop.php:445
+msgid "Gift cards"
+msgstr ""
+
+#: patterns/home-shop.php:449
+msgid "Send $25 to $500 by email. No expiry date."
+msgstr ""
+
+#: patterns/home-shop.php:454
+msgid "Send a gift card"
+msgstr ""
+
+#: patterns/home-shop.php:464
+msgid "What customers say"
+msgstr ""
+
+#: patterns/home-shop.php:471
+#: patterns/home-shop.php:491
+#: patterns/home-shop.php:511
+msgid "★★★★★"
+msgstr ""
+
+#: patterns/home-shop.php:475
+msgid "Ordered on Monday, at my door Wednesday. The sneakers fit exactly like the size guide said."
+msgstr ""
+
+#: patterns/home-shop.php:479
+msgid "Marit V."
+msgstr ""
+
+#: patterns/home-shop.php:483
+#: patterns/home-shop.php:503
+#: patterns/home-shop.php:523
+msgid "Verified buyer"
+msgstr ""
+
+#: patterns/home-shop.php:495
+msgid "One mug arrived chipped. Support sent a replacement the same day, no photos or forms needed."
+msgstr ""
+
+#: patterns/home-shop.php:499
+msgid "Daniel R."
+msgstr ""
+
+#: patterns/home-shop.php:515
+msgid "Checkout took under a minute and I could pay with Apple Pay. The backpack is sturdier than it looks."
+msgstr ""
+
+#: patterns/home-shop.php:519
+msgid "Aiko T."
+msgstr ""
+
+#: patterns/home-shop.php:532
+msgid "Find something you’ll use every day"
+msgstr ""
+
+#: patterns/home-shop.php:536
+msgid "Free shipping over $75, and 30 days to change your mind."
+msgstr ""
+
+#: patterns/home-shop.php:541
+#: patterns/home-store.php:42
+msgid "Shop all products"
+msgstr ""
+
+#: patterns/home-shop.php:545
+msgid "Browse sale"
 msgstr ""
 
 #: patterns/home-store.php
@@ -200,22 +472,13 @@ msgstr ""
 msgid "Gentle, effective formulas for a three-step routine you will actually keep. Cleanse, treat, moisturise."
 msgstr ""
 
-#: patterns/home-store.php:42
-msgid "Shop all products"
-msgstr ""
-
 #: patterns/home-store.php:46
 msgid "Browse kits"
 msgstr ""
 
 #: patterns/home-store.php:51
-#: patterns/home-store.php:83
+#: patterns/home-store.php:84
 msgid "Free shipping over $50"
-msgstr ""
-
-#: patterns/home-store.php:51
-#: patterns/home-store.php:93
-msgid "30-day returns"
 msgstr ""
 
 #: patterns/home-store.php:59
@@ -223,228 +486,212 @@ msgid "Sale"
 msgstr ""
 
 #: patterns/home-store.php:63
-#: patterns/home-store.php:441
+#: patterns/home-store.php:463
 msgid "The Essentials Kit"
 msgstr ""
 
-#: patterns/home-store.php:103
+#: patterns/home-store.php:104
 msgid "Gentle, fragrance-free options"
 msgstr ""
 
-#: patterns/home-store.php:113
-msgid "Secure checkout"
-msgstr ""
-
-#: patterns/home-store.php:122
-msgid "Shop by category"
-msgstr ""
-
-#: patterns/home-store.php:126
+#: patterns/home-store.php:128
 msgid "Find your"
 msgstr ""
 
-#: patterns/home-store.php:126
+#: patterns/home-store.php:128
 msgid "routine"
 msgstr ""
 
-#: patterns/home-store.php:134
+#: patterns/home-store.php:136
 msgid "Daily care"
 msgstr ""
 
-#: patterns/home-store.php:138
+#: patterns/home-store.php:140
 msgid "Moisturisers"
 msgstr ""
 
-#: patterns/home-store.php:142
-#: patterns/home-store.php:164
-#: patterns/home-store.php:186
-#: patterns/home-store.php:208
+#: patterns/home-store.php:144
+#: patterns/home-store.php:166
+#: patterns/home-store.php:188
+#: patterns/home-store.php:210
 msgid "Explore →"
 msgstr ""
 
-#: patterns/home-store.php:160
+#: patterns/home-store.php:162
 msgid "Serums"
 msgstr ""
 
-#: patterns/home-store.php:178
+#: patterns/home-store.php:180
 msgid "Daily essentials"
 msgstr ""
 
-#: patterns/home-store.php:182
+#: patterns/home-store.php:184
 msgid "Cleansers"
 msgstr ""
 
-#: patterns/home-store.php:200
+#: patterns/home-store.php:202
 msgid "Gift ideas"
 msgstr ""
 
-#: patterns/home-store.php:204
+#: patterns/home-store.php:206
 msgid "Kits"
 msgstr ""
 
-#: patterns/home-store.php:225
-msgid "Best sellers"
-msgstr ""
-
-#: patterns/home-store.php:229
+#: patterns/home-store.php:231
 msgid "Bestsellers"
 msgstr ""
 
-#: patterns/home-store.php:229
+#: patterns/home-store.php:231
 msgid "to try first"
 msgstr ""
 
-#: patterns/home-store.php:235
+#: patterns/home-store.php:237
 msgid "View all"
 msgstr ""
 
-#: patterns/home-store.php:263
-msgid "No products yet. Add some in WooCommerce to fill this band."
-msgstr ""
-
-#: patterns/home-store.php:272
+#: patterns/home-store.php:274
 msgid "The routine"
 msgstr ""
 
-#: patterns/home-store.php:276
+#: patterns/home-store.php:278
 msgid "Cleanse, treat,"
 msgstr ""
 
-#: patterns/home-store.php:276
+#: patterns/home-store.php:278
 msgid "moisturise"
 msgstr ""
 
-#: patterns/home-store.php:287
+#: patterns/home-store.php:289
 msgid "Cleanse"
 msgstr ""
 
-#: patterns/home-store.php:291
+#: patterns/home-store.php:293
 msgid "Gentle formulas that clean without the tight, dry feeling."
 msgstr ""
 
-#: patterns/home-store.php:295
+#: patterns/home-store.php:297
 msgid "Shop cleansers →"
 msgstr ""
 
-#: patterns/home-store.php:305
+#: patterns/home-store.php:307
 msgid "Treat"
 msgstr ""
 
-#: patterns/home-store.php:309
+#: patterns/home-store.php:311
 msgid "Toners and serums that refine, brighten and balance."
 msgstr ""
 
-#: patterns/home-store.php:313
+#: patterns/home-store.php:315
 msgid "Shop serums →"
 msgstr ""
 
-#: patterns/home-store.php:323
+#: patterns/home-store.php:325
 msgid "Moisturise"
 msgstr ""
 
-#: patterns/home-store.php:327
+#: patterns/home-store.php:329
 msgid "Lightweight daily hydration with ceramides and squalane."
 msgstr ""
 
-#: patterns/home-store.php:331
+#: patterns/home-store.php:333
 msgid "Shop moisturisers →"
 msgstr ""
 
-#: patterns/home-store.php:339
+#: patterns/home-store.php:343
 msgid "3 steps"
 msgstr ""
 
-#: patterns/home-store.php:339
+#: patterns/home-store.php:347
 msgid "To a complete routine"
 msgstr ""
 
-#: patterns/home-store.php:343
+#: patterns/home-store.php:357
 msgid "Products in the range"
 msgstr ""
 
-#: patterns/home-store.php:347
+#: patterns/home-store.php:363
 msgid "30 days"
 msgstr ""
 
-#: patterns/home-store.php:347
+#: patterns/home-store.php:367
 msgid "Free returns"
 msgstr ""
 
-#: patterns/home-store.php:365
+#: patterns/home-store.php:387
 msgid "Made"
 msgstr ""
 
-#: patterns/home-store.php:365
+#: patterns/home-store.php:387
 msgid "simple"
 msgstr ""
 
-#: patterns/home-store.php:369
+#: patterns/home-store.php:391
 msgid "Every formula starts with a question: what does skin actually need?"
 msgstr ""
 
-#: patterns/home-store.php:373
+#: patterns/home-store.php:395
 msgid "We started with a short list: ingredients we can explain, formulas that are gentle enough for daily use, and nothing in the box you would not keep."
 msgstr ""
 
-#: patterns/home-store.php:377
+#: patterns/home-store.php:399
 msgid "Today the range is larger, but the rule is the same. If we would not use it ourselves, it does not ship."
 msgstr ""
 
-#: patterns/home-store.php:382
+#: patterns/home-store.php:404
 msgid "Shop the range"
 msgstr ""
 
-#: patterns/home-store.php:391
+#: patterns/home-store.php:413
 msgid "Loved by our"
 msgstr ""
 
-#: patterns/home-store.php:391
+#: patterns/home-store.php:413
 msgid "customers"
 msgstr ""
 
-#: patterns/home-store.php:397
-#: patterns/home-store.php:411
-#: patterns/home-store.php:425
+#: patterns/home-store.php:419
+#: patterns/home-store.php:433
+#: patterns/home-store.php:447
 msgid "Rated 5 out of 5 stars"
 msgstr ""
 
-#: patterns/home-store.php:401
+#: patterns/home-store.php:423
 msgid "Beautifully made and exactly as described. It arrived quickly and I have used it every day since."
 msgstr ""
 
-#: patterns/home-store.php:405
+#: patterns/home-store.php:427
 msgid "London"
 msgstr ""
 
-#: patterns/home-store.php:415
+#: patterns/home-store.php:437
 msgid "The quality is a step above anything else I have bought in this category. Easily worth the price."
 msgstr ""
 
-#: patterns/home-store.php:419
+#: patterns/home-store.php:441
 msgid "Melbourne"
 msgstr ""
 
-#: patterns/home-store.php:429
+#: patterns/home-store.php:451
 msgid "Great service from start to finish, and the packaging alone made it feel like a gift. I will be back."
 msgstr ""
 
-#: patterns/home-store.php:433
+#: patterns/home-store.php:455
 msgid "Toronto"
 msgstr ""
 
-#: patterns/home-store.php:445
+#: patterns/home-store.php:467
 msgid "Not sure where to"
 msgstr ""
 
-#: patterns/home-store.php:445
+#: patterns/home-store.php:467
 msgid "start?"
 msgstr ""
 
-#: patterns/home-store.php:449
+#: patterns/home-store.php:471
 msgid "A cleanser, serum and moisturiser in travel sizes: a complete routine in three steps."
 msgstr ""
 
-#: patterns/home-store.php:454
+#: patterns/home-store.php:476
 msgid "Shop the kit"
 msgstr ""
 
@@ -878,6 +1125,21 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Page (Dark Header)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Sticky Buy Box)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Wide Gallery)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Slider Gallery)"
 msgstr ""
 
 #: theme.json
