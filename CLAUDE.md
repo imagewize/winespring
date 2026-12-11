@@ -260,6 +260,7 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes "..."
 ```
 
+- **The release title is the tag** (`v1.12.0`), never "Release 1.12.0" or "Winespring 1.12.0".
 - **Tag first, then release from the tag.** `gh release create --target` needs a branch name or a
   full SHA; a short SHA is rejected with `tag_name is not a valid tag`.
 - Publishing the release runs `.github/workflows/create-release.yml`, which builds and attaches
