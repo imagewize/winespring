@@ -4,7 +4,7 @@ Tags: e-commerce, full-site-editing, custom-menu, editor-style, featured-images,
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,18 @@ remove either one in the Site Editor.
 4. Install and activate WooCommerce for store functionality.
 
 == Changelog ==
+
+= 1.13.0 =
+* Added: product cards show a second photo on hover. The `winespring_product_hover_image` filter turns it off.
+* Added: product cards show color dots when WooCommerce's color swatches for attributes are in use. Picking a color shows that variation's photo.
+* Added: product cards in the shop, product search and related products show the rating and number of reviews.
+* Changed: on product pages the description and specifications are accordions in the buy box, with the category above a larger title and four related products below. The default template gives the gallery more room and pins the buy box.
+* Changed: shop and product search listings use 4:5 photos and larger prices.
+* Changed: Store Home says free shipping starts at $75, as Shop Home already did.
+* Changed: the Dutch translation is complete again, now including the Shop Home pattern.
+* Fixed: child themes can replace the header, footer and announcement bar.
+* Fixed: sale badges on variable products show the largest discount of a single variation.
+* Fixed: the product gallery shows the same percentage badge as the product cards, and it no longer hangs off the photo.
 
 = 1.12.0 =
 * Added: three single-product templates, chosen per product under Product > Template in the editor. Product (Sticky Buy Box) pins the buy box while the gallery scrolls past, Product (Wide Gallery) gives the gallery 60% of the width with the buy box pinned, and Product (Slider Gallery) uses Aludra's Product Gallery block (Aludra 2.46.0 or later) for a slider with Prev / Next controls. Without Aludra the Slider Gallery template falls back to the standard WooCommerce gallery.
