@@ -197,10 +197,116 @@ function winespring_product_hover_image( $content, $parsed, $block ) {
 add_filter( 'render_block_woocommerce/product-image', __NAMESPACE__ . '\winespring_product_hover_image', 10, 3 );
 
 /**
- * Show a product's colors as dots under the price on product cards.
+ * The colors a variable product comes in, with each color's own photo.
  *
  * Reads the color saved on attribute terms by WooCommerce's "Color swatches for
- * attributes" feature. Without it there are no colors, and nothing is added.
+ * attributes" feature. Without it there are no colors.
+ *
+ * @param \WC_Product|false $product Product.
+ * @return array[] List of arrays with name, color and image (attachment ID, or 0).
+ */
+function winespring_product_colors( $product ) {
+	static $cache = array();
+
+	if ( ! $product || ! $product->is_type( 'variable' ) ) {
+		return array();
+	}
+
+	$product_id = $product->get_id();
+
+	if ( isset( $cache[ $product_id ] ) ) {
+		return $cache[ $product_id ];
+	}
+
+	$colors = array();
+
+	foreach ( $product->get_attributes() as $taxonomy => $attribute ) {
+		if ( ! $attribute->is_taxonomy() || ! $attribute->get_variation() ) {
+			continue;
+		}
+
+		foreach ( (array) $attribute->get_terms() as $term ) {
+			$color = sanitize_hex_color( get_term_meta( $term->term_id, 'color', true ) );
+
+			if ( $color ) {
+				$colors[ $taxonomy . ':' . $term->slug ] = array(
+					'name'  => $term->name,
+					'color' => $color,
+					'image' => 0,
+				);
+			}
+		}
+	}
+
+	if ( $colors ) {
+		foreach ( $product->get_visible_children() as $variation_id ) {
+			$variation = wc_get_product( $variation_id );
+
+			foreach ( $variation ? $variation->get_attributes() : array() as $taxonomy => $slug ) {
+				$key = $taxonomy . ':' . $slug;
+
+				// The first variation in a color that has a photo of its own.
+				if ( isset( $colors[ $key ] ) && ! $colors[ $key ]['image'] ) {
+					$colors[ $key ]['image'] = (int) $variation->get_image_id( 'edit' );
+				}
+			}
+		}
+	}
+
+	$cache[ $product_id ] = array_values( $colors );
+
+	return $cache[ $product_id ];
+}
+
+/**
+ * Add each color's photo to product cards. The stylesheet shows the one whose
+ * dot is selected; until then they are not displayed, so not downloaded either.
+ *
+ * @param string    $content Rendered block.
+ * @param array     $parsed  Parsed block.
+ * @param \WP_Block $block   Block instance.
+ * @return string Block with the color photos.
+ */
+function winespring_product_color_images( $content, $parsed, $block ) {
+	if ( empty( $parsed['attrs']['isDescendentOfQueryLoop'] ) || empty( $block->context['postId'] ) ) {
+		return $content;
+	}
+
+	$images = '';
+
+	foreach ( winespring_product_colors( wc_get_product( $block->context['postId'] ) ) as $index => $color ) {
+		if ( $color['image'] ) {
+			$images .= wp_get_attachment_image(
+				$color['image'],
+				'woocommerce_single',
+				false,
+				array(
+					'class'   => 'winespring-color-image winespring-color-image--' . ( $index + 1 ),
+					'loading' => 'lazy',
+					'sizes'   => '(min-width: 1024px) 25vw, 50vw',
+				)
+			);
+		}
+	}
+
+	if ( ! $images ) {
+		return $content;
+	}
+
+	return preg_replace_callback(
+		'/<img[^>]*data-testid="product-image"[^>]*>/',
+		static function ( $matches ) use ( $images ) {
+			return $matches[0] . $images;
+		},
+		$content,
+		1
+	);
+}
+add_filter( 'render_block_woocommerce/product-image', __NAMESPACE__ . '\winespring_product_color_images', 11, 3 );
+
+/**
+ * Show a product's colors as dots under the price on product cards. A color
+ * with its own photo is a radio button that shows that photo on the card.
  *
  * @param string    $content Rendered block.
  * @param array     $parsed  Parsed block.
@@ -213,27 +319,29 @@ function winespring_product_color_dots( $content, $parsed, $block ) {
 	}
 
 	$product = wc_get_product( $block->context['postId'] );
+	$colors  = winespring_product_colors( $product );
 
-	if ( ! $product || ! $product->is_type( 'variable' ) ) {
+	if ( ! $colors ) {
 		return $content;
 	}
 
 	$dots = '';
+	$name = wp_unique_id( 'winespring-color-' ); // A product can be on the page twice.
 
-	foreach ( $product->get_attributes() as $attribute ) {
-		if ( ! $attribute->is_taxonomy() || ! $attribute->get_variation() ) {
-			continue;
+	foreach ( $colors as $index => $color ) {
+		$dot = '<span class="winespring-dots__dot" style="background-color:' . esc_attr( $color['color'] ) . '"></span><span class="screen-reader-text">' . esc_html( $color['name'] ) . '</span>';
+
+		// The stylesheet has rules for the first eight photos.
+		if ( $color['image'] && $index < 8 ) {
+			$dot = '<label title="' . esc_attr( $color['name'] ) . '"><input type="radio" name="' . esc_attr( $name ) . '">' . $dot . '</label>';
 		}
 
-		foreach ( (array) $attribute->get_terms() as $term ) {
-			$color = sanitize_hex_color( get_term_meta( $term->term_id, 'color', true ) );
-
-			if ( $color ) {
-				$dots .= '<li style="background-color:' . esc_attr( $color ) . '"><span class="screen-reader-text">' . esc_html( $term->name ) . '</span></li>';
-			}
-		}
+		$dots .= '<li>' . $dot . '</li>';
 	}
 
-	return $dots ? $content . '<ul class="winespring-dots" aria-label="' . esc_attr__( 'Available colors', 'winespring' ) . '">' . $dots . '</ul>' : $content;
+	/* translators: %s: product name. */
+	$label = sprintf( __( 'Available colors: %s', 'winespring' ), $product->get_name() );
+
+	return $content . '<ul class="winespring-dots" role="group" aria-label="' . esc_attr( $label ) . '">' . $dots . '</ul>';
 }
 add_filter( 'render_block_woocommerce/product-price', __NAMESPACE__ . '\winespring_product_color_dots', 10, 3 );

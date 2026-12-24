@@ -572,23 +572,77 @@
 	width: 100%;
 }
 
-.wc-block-product:is(:hover, :focus-within) .winespring-hover-image {
+.wc-block-product:is(:hover, :has(:focus-visible)) .winespring-hover-image {
 	opacity: 1;
+}
+
+/* The photo of the color picked with the dots below; it lies over the hover photo. */
+.wc-block-product .winespring-color-image {
+	display: none;
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.wc-block-product:has(.winespring-dots li:nth-child(1) input:checked) .winespring-color-image--1,
+.wc-block-product:has(.winespring-dots li:nth-child(2) input:checked) .winespring-color-image--2,
+.wc-block-product:has(.winespring-dots li:nth-child(3) input:checked) .winespring-color-image--3,
+.wc-block-product:has(.winespring-dots li:nth-child(4) input:checked) .winespring-color-image--4,
+.wc-block-product:has(.winespring-dots li:nth-child(5) input:checked) .winespring-color-image--5,
+.wc-block-product:has(.winespring-dots li:nth-child(6) input:checked) .winespring-color-image--6,
+.wc-block-product:has(.winespring-dots li:nth-child(7) input:checked) .winespring-color-image--7,
+.wc-block-product:has(.winespring-dots li:nth-child(8) input:checked) .winespring-color-image--8 {
+	display: block;
 }
 
 .winespring-dots {
 	display: flex;
-	gap: 0.4rem;
+	flex-wrap: wrap;
 	list-style: none;
-	margin: var(--wp--preset--spacing--x-small) 0 0;
+	margin: var(--wp--preset--spacing--2-x-small) 0 0 -0.28rem; /* The dots, not their click areas, line up with the text. */
 	padding: 0;
 }
 
-.winespring-dots li {
+.winespring-dots li,
+.winespring-dots label {
+	align-items: center;
+	display: flex;
+	height: 1.5rem;
+	justify-content: center;
+	position: relative;
+	width: 1.5rem;
+}
+
+.winespring-dots label {
+	cursor: pointer;
+}
+
+/* Invisible but still there for the keyboard and screen readers. */
+.winespring-dots input {
+	appearance: none;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+}
+
+.winespring-dots__dot {
 	border: 1px solid var(--wp--custom--color--control-border);
 	border-radius: 50%;
 	height: 0.95rem;
 	width: 0.95rem;
+}
+
+.winespring-dots input:checked + .winespring-dots__dot {
+	outline: 1px solid currentColor;
+	outline-offset: 2px;
+}
+
+.winespring-dots input:focus-visible + .winespring-dots__dot {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
