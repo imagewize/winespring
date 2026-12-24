@@ -3,6 +3,11 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
+## [1.14.1] - 2026-12-24
+
+### Fixed
+- 1.14.0 was tagged on the wrong commit and contains the code of 1.13.0. This version has the changes listed under 1.14.0.
+
 ## [1.14.0] - 2026-12-24
 
 ### Added
