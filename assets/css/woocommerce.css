@@ -19,6 +19,7 @@
  * 10. Product grid
  * 11. Sort dropdown
  * 12. Product badges
+ * 13. Product page details
  */
 
 /* -------------------------------------------------------------------------
@@ -84,6 +85,7 @@
  * stick within.
  */
 @media (min-width: 782px) {
+	.winespring-pdp--default > .wp-block-column:last-child,
 	.winespring-pdp--sticky-buy-box > .wp-block-column:last-child,
 	.winespring-pdp--wide-gallery > .wp-block-column:last-child,
 	.winespring-pdp--slider-gallery > .wp-block-column:last-child {
@@ -93,7 +95,8 @@
 	}
 }
 
-/* WooCommerce caps the gallery block at 512px; the wide variant lifts the cap. */
+/* WooCommerce caps the gallery block at 512px; these layouts lift the cap. */
+.woocommerce .winespring-pdp--default .wp-block-woocommerce-product-image-gallery,
 .woocommerce .winespring-pdp--wide-gallery .wp-block-woocommerce-product-image-gallery,
 .woocommerce .winespring-pdp--slider-gallery .wp-block-woocommerce-product-image-gallery {
 	max-width: none;
@@ -101,6 +104,7 @@
 
 /* Admin bar pushes the viewport top down by 32px. */
 @media (min-width: 782px) {
+	.admin-bar .winespring-pdp--default > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--sticky-buy-box > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--wide-gallery > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--slider-gallery > .wp-block-column:last-child {
@@ -675,4 +679,58 @@
 	color: var(--wp--preset--color--contrast);
 	background: var(--wp--preset--color--tertiary);
 	border: 1px solid var(--wp--preset--color--border-light);
+}
+
+/* -------------------------------------------------------------------------
+ * 13. Product page details
+ * ------------------------------------------------------------------------- */
+
+.winespring-pdp__cat {
+	letter-spacing: 0.02em;
+}
+
+.winespring-pdp__cat a {
+	color: inherit;
+}
+
+/* Description and specifications as hairline accordions under the button. */
+.winespring-pdp__details details {
+	border-top: 1px solid var(--wp--preset--color--border-light);
+	margin: 0;
+	padding: var(--wp--preset--spacing--small) 0;
+}
+
+.winespring-pdp__details summary {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	font-weight: 600;
+	justify-content: space-between;
+	list-style: none;
+}
+
+.winespring-pdp__details summary::-webkit-details-marker {
+	display: none;
+}
+
+.winespring-pdp__details summary::after {
+	content: "+";
+	font-size: 1.4em;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.winespring-pdp__details details[open] > summary::after {
+	content: "\2212";
+}
+
+/* No attributes, weight or size: nothing to specify, so no empty accordion. */
+.winespring-pdp__details details:not(:has(> :not(summary))) {
+	display: none;
+}
+
+/* Color swatches in the variation picker. */
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips.is-style-swatch .wc-block-product-filter-chips__swatch {
+	height: 1.75rem;
+	width: 1.75rem;
 }
