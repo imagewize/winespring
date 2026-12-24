@@ -671,6 +671,11 @@
 	margin-top: auto;
 }
 
+/* Aludra's quick view and search panels get the cards' corners. */
+.aludra-dialog {
+	--aludra-dialog-radius: var(--wp--preset--border-radius--lg);
+}
+
 /* -------------------------------------------------------------------------
  * 11. Sort dropdown
  * ------------------------------------------------------------------------- */
