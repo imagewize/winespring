@@ -2,10 +2,10 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Winespring 1.7.0\n"
+"Project-Id-Version: Winespring 1.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/winespring\n"
-"POT-Creation-Date: 2026-10-18T05:59:40+00:00\n"
-"PO-Revision-Date: 2026-10-18T05:32:09+00:00\n"
+"POT-Creation-Date: 2026-12-24T07:35:13+00:00\n"
+"PO-Revision-Date: 2026-12-24T07:40:00+00:00\n"
 "Last-Translator: Imagewize\n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -17,17 +17,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Theme Name of the theme
-#: style.css inc/plugin-recommendations.php:102
+#: style.css:2 inc/plugin-recommendations.php:102
 msgid "Winespring"
 msgstr "Winespring"
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://imagewize.com/themes/winespring"
 msgstr "https://imagewize.com/themes/winespring"
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid ""
 "Winespring is a lean full-site-editing theme for WooCommerce stores. It "
 "ships a design system (theme.json), WooCommerce block templates, and style "
@@ -41,32 +41,32 @@ msgstr ""
 "te versnellen."
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "Jasper Frumau"
 msgstr "Jasper Frumau"
 
 #. Author URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://imagewize.com"
 msgstr "https://imagewize.com"
 
-#: functions.php:45
+#: functions.php:48
 msgid "Menu"
 msgstr "Menu"
 
-#: functions.php:46
+#: functions.php:49
 msgid "Template parts for navigation and mega menu content."
 msgstr "Sjabloononderdelen voor navigatie en megamenu-inhoud."
 
-#: functions.php:60
+#: functions.php:63
 msgid "Winespring Pages"
 msgstr "Winespring-pagina's"
 
-#: functions.php:270
+#: functions.php:249
 msgid "Add to Cart + Options"
 msgstr "In winkelwagen + opties"
 
-#: functions.php:271
+#: functions.php:250
 msgid "Add to cart layouts for each product type."
 msgstr "Lay-outs voor ‘In winkelwagen’ per producttype."
 
@@ -93,29 +93,39 @@ msgid "Dismiss"
 msgstr "Verbergen"
 
 #. translators: %d: discount percentage.
-#: inc/store-features.php:34
+#: inc/store-features.php:79
 #, php-format
 msgid "-%d%%"
 msgstr "-%d%%"
 
-#: inc/store-features.php:60
+#: inc/store-features.php:105
 msgid "Sold out"
 msgstr "Uitverkocht"
 
-#: inc/store-features.php:65
+#: inc/store-features.php:110
 msgid "Low stock"
 msgstr "Bijna uitverkocht"
 
-#: inc/store-features.php:73
+#: inc/store-features.php:118 patterns/home-shop.php:162
 msgid "New"
 msgstr "Nieuw"
 
-#: patterns/home-core.php
+#: inc/store-features.php:148 patterns/home-store.php:59
+msgid "Sale"
+msgstr "Aanbieding"
+
+#. translators: %s: product name.
+#: inc/store-features.php:343
+#, php-format
+msgid "Available colors: %s"
+msgstr "Beschikbare kleuren: %s"
+
+#: patterns/home-core.php:3
 msgctxt "Pattern title"
 msgid "Core Home"
 msgstr "Basis-homepage"
 
-#: patterns/home-core.php
+#: patterns/home-core.php:8
 msgctxt "Pattern description"
 msgid ""
 "A front page built from core blocks only: hero, three feature highlights, a "
@@ -134,7 +144,7 @@ msgstr "Bekijk de collectie"
 msgid "Read the journal"
 msgstr "Lees het blog"
 
-#: patterns/home-core.php:22 patterns/home-store.php:156
+#: patterns/home-core.php:22 patterns/home-store.php:158
 msgid "New arrivals"
 msgstr "Nieuw binnen"
 
@@ -182,7 +192,7 @@ msgstr "Vertel wat er in je producten zit en waar ze vandaan komen."
 msgid "Nothing to show yet."
 msgstr "Nog niets om te tonen."
 
-#: patterns/home-core.php:126 patterns/home-store.php:361
+#: patterns/home-core.php:126 patterns/home-store.php:383
 msgid "Our story"
 msgstr "Ons verhaal"
 
@@ -198,12 +208,299 @@ msgstr ""
 msgid "Ready when you are"
 msgstr "Klaar wanneer jij dat bent"
 
-#: patterns/home-store.php
+#: patterns/home-shop.php:3
+msgctxt "Pattern title"
+msgid "Shop Home"
+msgstr "Winkelhomepage (algemeen)"
+
+#: patterns/home-shop.php:8
+msgctxt "Pattern description"
+msgid ""
+"A general-purpose WooCommerce front page: hero with a product mosaic and "
+"mini cart, trust bar, category tiles, best sellers, promotions, reviews and "
+"a closing call to action. Registered only when WooCommerce is active."
+msgstr ""
+"Een algemene WooCommerce-voorpagina: hero met productmozaïek en mini-"
+"winkelwagen, vertrouwensbalk, categorietegels, bestsellers, acties, reviews "
+"en een afsluitende oproep tot actie. Alleen geregistreerd als WooCommerce "
+"actief is."
+
+#: patterns/home-shop.php:28
+msgid "Your products, front and centre."
+msgstr "Jouw producten in de hoofdrol."
+
+#: patterns/home-shop.php:32
+msgid ""
+"Browse by category, check out in a few clicks, and get free shipping over "
+"$75."
+msgstr ""
+"Shop per categorie, reken af in een paar klikken en krijg gratis verzending "
+"vanaf $75."
+
+#: patterns/home-shop.php:37
+msgid "Shop new arrivals"
+msgstr "Shop nieuwe producten"
+
+#: patterns/home-shop.php:41
+msgid "See what’s on sale"
+msgstr "Bekijk de aanbiedingen"
+
+#: patterns/home-shop.php:46
+msgid "Fast checkout, free shipping over $75 and 30-day returns"
+msgstr "Snel afrekenen, gratis verzending vanaf $75 en 30 dagen retour"
+
+#: patterns/home-shop.php:56
+msgid "Save 25%"
+msgstr "Bespaar 25%"
+
+#: patterns/home-shop.php:71
+msgid "Your cart"
+msgstr "Je winkelwagen"
+
+#: patterns/home-shop.php:75
+msgid "2 items"
+msgstr "2 artikelen"
+
+#: patterns/home-shop.php:91
+msgid "Arc table lamp"
+msgstr "Boogtafellamp"
+
+#: patterns/home-shop.php:95
+msgid "Terracotta"
+msgstr "Terracotta"
+
+#: patterns/home-shop.php:101
+msgid "$67"
+msgstr "$67"
+
+#: patterns/home-shop.php:117
+msgid "Stoneware mug"
+msgstr "Mok van steengoed"
+
+#: patterns/home-shop.php:121
+msgid "Moss, 350 ml"
+msgstr "Mosgroen, 350 ml"
+
+#: patterns/home-shop.php:127
+msgid "$18"
+msgstr "$18"
+
+#: patterns/home-shop.php:132
+msgid "Free shipping unlocked"
+msgstr "Je krijgt gratis verzending"
+
+#: patterns/home-shop.php:141
+msgid "Subtotal"
+msgstr "Subtotaal"
+
+#: patterns/home-shop.php:145
+msgid "$85"
+msgstr "$85"
+
+#: patterns/home-shop.php:151
+msgid "Checkout"
+msgstr "Afrekenen"
+
+#: patterns/home-shop.php:176
+msgid "Best seller"
+msgstr "Bestseller"
+
+#: patterns/home-shop.php:201 patterns/home-store.php:51
+#: patterns/home-store.php:84
+msgid "Free shipping over $75"
+msgstr "Gratis verzending vanaf $75"
+
+#: patterns/home-shop.php:211 patterns/home-store.php:51
+#: patterns/home-store.php:94
+msgid "30-day returns"
+msgstr "30 dagen retourneren"
+
+#: patterns/home-shop.php:221 patterns/home-store.php:114
+msgid "Secure checkout"
+msgstr "Veilig afrekenen"
+
+#: patterns/home-shop.php:231
+msgid "Replies within a day"
+msgstr "Antwoord binnen een dag"
+
+#: patterns/home-shop.php:241 patterns/home-store.php:124
+msgid "Shop by category"
+msgstr "Shop per categorie"
+
+#: patterns/home-shop.php:245
+msgid "All categories →"
+msgstr "Alle categorieën →"
+
+#: patterns/home-shop.php:258
+msgid "Home & living"
+msgstr "Wonen"
+
+#: patterns/home-shop.php:262
+msgid "214 products"
+msgstr "214 producten"
+
+#: patterns/home-shop.php:274
+msgid "Bags"
+msgstr "Tassen"
+
+#: patterns/home-shop.php:278
+msgid "58 products"
+msgstr "58 producten"
+
+#: patterns/home-shop.php:290 patterns/home-shop.php:373
+msgid "Electronics"
+msgstr "Elektronica"
+
+#: patterns/home-shop.php:294
+msgid "131 products"
+msgstr "131 producten"
+
+#: patterns/home-shop.php:306
+msgid "Accessories"
+msgstr "Accessoires"
+
+#: patterns/home-shop.php:310
+msgid "77 products"
+msgstr "77 producten"
+
+#: patterns/home-shop.php:322 patterns/home-shop.php:377
+msgid "Gifts"
+msgstr "Cadeaus"
+
+#: patterns/home-shop.php:326
+msgid "64 products"
+msgstr "64 producten"
+
+#: patterns/home-shop.php:338
+msgid "Footwear"
+msgstr "Schoenen"
+
+#: patterns/home-shop.php:342
+msgid "96 products"
+msgstr "96 producten"
+
+#: patterns/home-shop.php:351 patterns/home-store.php:227
+msgid "Best sellers"
+msgstr "Bestsellers"
+
+#: patterns/home-shop.php:355
+msgid "View all products →"
+msgstr "Bekijk alle producten →"
+
+#: patterns/home-shop.php:361
+msgid "All"
+msgstr "Alles"
+
+#: patterns/home-shop.php:365
+msgid "Home"
+msgstr "Wonen"
+
+#: patterns/home-shop.php:369
+msgid "Fashion"
+msgstr "Mode"
+
+#: patterns/home-shop.php:404 patterns/home-store.php:265
+msgid "No products yet. Add some in WooCommerce to fill this band."
+msgstr ""
+"Nog geen producten. Voeg er een paar toe in WooCommerce om deze band te "
+"vullen."
+
+#: patterns/home-shop.php:421
+msgid "Up to 40% off the winter sale"
+msgstr "Tot 40% korting in de wintersale"
+
+#: patterns/home-shop.php:425
+msgid "Prices drop on home, fashion and tech until Sunday."
+msgstr "Tot en met zondag lagere prijzen op wonen, mode en tech."
+
+#: patterns/home-shop.php:430
+msgid "Shop the sale"
+msgstr "Shop de sale"
+
+#: patterns/home-shop.php:445
+msgid "Gift cards"
+msgstr "Cadeaukaarten"
+
+#: patterns/home-shop.php:449
+msgid "Send $25 to $500 by email. No expiry date."
+msgstr "Verstuur $25 tot $500 per e-mail. Onbeperkt geldig."
+
+#: patterns/home-shop.php:454
+msgid "Send a gift card"
+msgstr "Verstuur een cadeaukaart"
+
+#: patterns/home-shop.php:464
+msgid "What customers say"
+msgstr "Wat klanten zeggen"
+
+#: patterns/home-shop.php:471 patterns/home-shop.php:491
+#: patterns/home-shop.php:511
+msgid "★★★★★"
+msgstr "★★★★★"
+
+#: patterns/home-shop.php:475
+msgid ""
+"Ordered on Monday, at my door Wednesday. The sneakers fit exactly like the "
+"size guide said."
+msgstr ""
+"Maandag besteld, woensdag in huis. De sneakers passen precies zoals de "
+"maattabel aangaf."
+
+#: patterns/home-shop.php:479
+msgid "Marit V."
+msgstr "Marit V."
+
+#: patterns/home-shop.php:483 patterns/home-shop.php:503
+#: patterns/home-shop.php:523
+msgid "Verified buyer"
+msgstr "Geverifieerde koper"
+
+#: patterns/home-shop.php:495
+msgid ""
+"One mug arrived chipped. Support sent a replacement the same day, no photos "
+"or forms needed."
+msgstr ""
+"Eén mok kwam beschadigd aan. De klantenservice stuurde dezelfde dag een "
+"nieuwe, zonder foto’s of formulieren."
+
+#: patterns/home-shop.php:499
+msgid "Daniel R."
+msgstr "Daniel R."
+
+#: patterns/home-shop.php:515
+msgid ""
+"Checkout took under a minute and I could pay with Apple Pay. The backpack is "
+"sturdier than it looks."
+msgstr ""
+"Afrekenen duurde nog geen minuut en ik kon met Apple Pay betalen. De rugzak "
+"is steviger dan hij lijkt."
+
+#: patterns/home-shop.php:519
+msgid "Aiko T."
+msgstr "Aiko T."
+
+#: patterns/home-shop.php:532
+msgid "Find something you’ll use every day"
+msgstr "Vind iets wat je elke dag gebruikt"
+
+#: patterns/home-shop.php:536
+msgid "Free shipping over $75, and 30 days to change your mind."
+msgstr "Gratis verzending vanaf $75 en 30 dagen bedenktijd."
+
+#: patterns/home-shop.php:541 patterns/home-store.php:42
+msgid "Shop all products"
+msgstr "Bekijk alle producten"
+
+#: patterns/home-shop.php:545
+msgid "Browse sale"
+msgstr "Bekijk de sale"
+
+#: patterns/home-store.php:3
 msgctxt "Pattern title"
 msgid "Store Home"
 msgstr "Winkelhomepage"
 
-#: patterns/home-store.php
+#: patterns/home-store.php:7
 msgctxt "Pattern description"
 msgid ""
 "A store front page built from core and WooCommerce blocks: hero, trust bar, "
@@ -231,268 +528,251 @@ msgstr "eenvoudig gemaakt"
 msgid ""
 "Gentle, effective formulas for a three-step routine you will actually keep. "
 "Cleanse, treat, moisturise."
-msgstr "Milde, effectieve formules voor een routine in drie stappen die je echt volhoudt. Reinigen, verzorgen, hydrateren."
-
-#: patterns/home-store.php:42
-msgid "Shop all products"
-msgstr "Bekijk alle producten"
+msgstr ""
+"Milde, effectieve formules voor een routine in drie stappen die je echt "
+"volhoudt. Reinigen, verzorgen, hydrateren."
 
 #: patterns/home-store.php:46
 msgid "Browse kits"
 msgstr "Bekijk de kits"
 
-#: patterns/home-store.php:51 patterns/home-store.php:83
-msgid "Free shipping over $75"
-msgstr "Gratis verzending vanaf $75"
-
-#: patterns/home-store.php:51 patterns/home-store.php:93
-msgid "30-day returns"
-msgstr "30 dagen retourneren"
-
-#: patterns/home-store.php:59
-msgid "Sale"
-msgstr "Aanbieding"
-
-#: patterns/home-store.php:63 patterns/home-store.php:441
+#: patterns/home-store.php:63 patterns/home-store.php:463
 msgid "The Essentials Kit"
 msgstr "De Essentials Kit"
 
-#: patterns/home-store.php:103
+#: patterns/home-store.php:104
 msgid "Gentle, fragrance-free options"
 msgstr "Milde, parfumvrije opties"
 
-#: patterns/home-store.php:113
-msgid "Secure checkout"
-msgstr "Veilig afrekenen"
-
-#: patterns/home-store.php:122
-msgid "Shop by category"
-msgstr "Shop per categorie"
-
-#: patterns/home-store.php:126
+#: patterns/home-store.php:128
 msgid "Find your"
 msgstr "Vind je"
 
-#: patterns/home-store.php:126
+#: patterns/home-store.php:128
 msgid "routine"
 msgstr "routine"
 
-#: patterns/home-store.php:134
+#: patterns/home-store.php:136
 msgid "Daily care"
 msgstr "Dagelijkse verzorging"
 
-#: patterns/home-store.php:138
+#: patterns/home-store.php:140
 msgid "Moisturisers"
 msgstr "Moisturisers"
 
-#: patterns/home-store.php:142 patterns/home-store.php:164
-#: patterns/home-store.php:186 patterns/home-store.php:208
+#: patterns/home-store.php:144 patterns/home-store.php:166
+#: patterns/home-store.php:188 patterns/home-store.php:210
 msgid "Explore →"
 msgstr "Ontdek →"
 
-#: patterns/home-store.php:160
+#: patterns/home-store.php:162
 msgid "Serums"
 msgstr "Serums"
 
-#: patterns/home-store.php:178
+#: patterns/home-store.php:180
 msgid "Daily essentials"
 msgstr "Dagelijkse basis"
 
-#: patterns/home-store.php:182
+#: patterns/home-store.php:184
 msgid "Cleansers"
 msgstr "Reinigers"
 
-#: patterns/home-store.php:200
+#: patterns/home-store.php:202
 msgid "Gift ideas"
 msgstr "Cadeau-ideeën"
 
-#: patterns/home-store.php:204
+#: patterns/home-store.php:206
 msgid "Kits"
 msgstr "Kits"
 
-#: patterns/home-store.php:225
-msgid "Best sellers"
-msgstr "Bestsellers"
-
-#: patterns/home-store.php:229
+#: patterns/home-store.php:231
 msgid "Bestsellers"
 msgstr "Bestsellers"
 
-#: patterns/home-store.php:229
+#: patterns/home-store.php:231
 msgid "to try first"
 msgstr "om als eerste te proberen"
 
-#: patterns/home-store.php:235
+#: patterns/home-store.php:237
 msgid "View all"
 msgstr "Bekijk alles"
 
-#: patterns/home-store.php:263
-msgid "No products yet. Add some in WooCommerce to fill this band."
-msgstr "Nog geen producten. Voeg er een paar toe in WooCommerce om deze band te vullen."
-
-#: patterns/home-store.php:272
+#: patterns/home-store.php:274
 msgid "The routine"
 msgstr "De routine"
 
-#: patterns/home-store.php:276
+#: patterns/home-store.php:278
 msgid "Cleanse, treat,"
 msgstr "Reinigen, verzorgen,"
 
-#: patterns/home-store.php:276
+#: patterns/home-store.php:278
 msgid "moisturise"
 msgstr "hydrateren"
 
-#: patterns/home-store.php:287
+#: patterns/home-store.php:289
 msgid "Cleanse"
 msgstr "Reinigen"
 
-#: patterns/home-store.php:291
+#: patterns/home-store.php:293
 msgid "Gentle formulas that clean without the tight, dry feeling."
 msgstr "Milde formules die reinigen zonder het strakke, droge gevoel."
 
-#: patterns/home-store.php:295
+#: patterns/home-store.php:297
 msgid "Shop cleansers →"
 msgstr "Bekijk reinigers →"
 
-#: patterns/home-store.php:305
+#: patterns/home-store.php:307
 msgid "Treat"
 msgstr "Verzorgen"
 
-#: patterns/home-store.php:309
+#: patterns/home-store.php:311
 msgid "Toners and serums that refine, brighten and balance."
 msgstr "Toners en serums die verfijnen, verhelderen en in balans brengen."
 
-#: patterns/home-store.php:313
+#: patterns/home-store.php:315
 msgid "Shop serums →"
 msgstr "Bekijk serums →"
 
-#: patterns/home-store.php:323
+#: patterns/home-store.php:325
 msgid "Moisturise"
 msgstr "Hydrateren"
 
-#: patterns/home-store.php:327
+#: patterns/home-store.php:329
 msgid "Lightweight daily hydration with ceramides and squalane."
 msgstr "Lichte dagelijkse hydratatie met ceramiden en squalaan."
 
-#: patterns/home-store.php:331
+#: patterns/home-store.php:333
 msgid "Shop moisturisers →"
 msgstr "Bekijk moisturisers →"
 
-#: patterns/home-store.php:338 patterns/home-store.php:339
+#: patterns/home-store.php:343
 msgid "3 steps"
 msgstr "3 stappen"
 
-#: patterns/home-store.php:338 patterns/home-store.php:339
+#: patterns/home-store.php:347
 msgid "To a complete routine"
 msgstr "Naar een complete routine"
 
-#: patterns/home-store.php:342 patterns/home-store.php:343
+#: patterns/home-store.php:357
 msgid "Products in the range"
 msgstr "Producten in het assortiment"
 
-#: patterns/home-store.php:346 patterns/home-store.php:347
+#: patterns/home-store.php:363
 msgid "30 days"
 msgstr "30 dagen"
 
-#: patterns/home-store.php:346 patterns/home-store.php:347
+#: patterns/home-store.php:367
 msgid "Free returns"
 msgstr "Gratis retourneren"
 
-#: patterns/home-store.php:365
+#: patterns/home-store.php:387
 msgid "Made"
 msgstr "Eenvoudig"
 
-#: patterns/home-store.php:365
+#: patterns/home-store.php:387
 msgid "simple"
 msgstr "gemaakt"
 
-#: patterns/home-store.php:369
+#: patterns/home-store.php:391
 msgid "Every formula starts with a question: what does skin actually need?"
 msgstr "Elke formule begint met een vraag: wat heeft huid eigenlijk nodig?"
 
-#: patterns/home-store.php:373
+#: patterns/home-store.php:395
 msgid ""
 "We started with a short list: ingredients we can explain, formulas that are "
 "gentle enough for daily use, and nothing in the box you would not keep."
-msgstr "We begonnen met een korte lijst: ingrediënten die we kunnen uitleggen, formules die mild genoeg zijn voor dagelijks gebruik en niets in de doos dat je niet zou houden."
+msgstr ""
+"We begonnen met een korte lijst: ingrediënten die we kunnen uitleggen, "
+"formules die mild genoeg zijn voor dagelijks gebruik en niets in de doos dat "
+"je niet zou houden."
 
-#: patterns/home-store.php:377
+#: patterns/home-store.php:399
 msgid ""
 "Today the range is larger, but the rule is the same. If we would not use it "
 "ourselves, it does not ship."
-msgstr "Tegenwoordig is het assortiment groter, maar de regel is hetzelfde. Als we het zelf niet zouden gebruiken, verlaat het ons magazijn niet."
+msgstr ""
+"Tegenwoordig is het assortiment groter, maar de regel is hetzelfde. Als we "
+"het zelf niet zouden gebruiken, verlaat het ons magazijn niet."
 
-#: patterns/home-store.php:382
+#: patterns/home-store.php:404
 msgid "Shop the range"
 msgstr "Bekijk het assortiment"
 
-#: patterns/home-store.php:391
+#: patterns/home-store.php:413
 msgid "Loved by our"
 msgstr "Geliefd bij onze"
 
-#: patterns/home-store.php:391
+#: patterns/home-store.php:413
 msgid "customers"
 msgstr "klanten"
 
-#: patterns/home-store.php:397 patterns/home-store.php:411
-#: patterns/home-store.php:425
+#: patterns/home-store.php:419 patterns/home-store.php:433
+#: patterns/home-store.php:447
 msgid "Rated 5 out of 5 stars"
 msgstr "Beoordeeld met 5 van de 5 sterren"
 
-#: patterns/home-store.php:401
+#: patterns/home-store.php:423
 msgid ""
 "Beautifully made and exactly as described. It arrived quickly and I have "
 "used it every day since."
-msgstr "Prachtig gemaakt en precies zoals beschreven. Het kwam snel aan en ik gebruik het sindsdien elke dag."
+msgstr ""
+"Prachtig gemaakt en precies zoals beschreven. Het kwam snel aan en ik "
+"gebruik het sindsdien elke dag."
 
-#: patterns/home-store.php:405
+#: patterns/home-store.php:427
 msgid "London"
 msgstr "Londen"
 
-#: patterns/home-store.php:415
+#: patterns/home-store.php:437
 msgid ""
 "The quality is a step above anything else I have bought in this category. "
 "Easily worth the price."
-msgstr "De kwaliteit is een stap boven alles wat ik in deze categorie heb gekocht. Zeker de prijs waard."
+msgstr ""
+"De kwaliteit is een stap boven alles wat ik in deze categorie heb gekocht. "
+"Zeker de prijs waard."
 
-#: patterns/home-store.php:419
+#: patterns/home-store.php:441
 msgid "Melbourne"
 msgstr "Melbourne"
 
-#: patterns/home-store.php:429
+#: patterns/home-store.php:451
 msgid ""
 "Great service from start to finish, and the packaging alone made it feel "
 "like a gift. I will be back."
-msgstr "Geweldige service van begin tot eind, en alleen al de verpakking voelde als een cadeau. Ik kom terug."
+msgstr ""
+"Geweldige service van begin tot eind, en alleen al de verpakking voelde als "
+"een cadeau. Ik kom terug."
 
-#: patterns/home-store.php:433
+#: patterns/home-store.php:455
 msgid "Toronto"
 msgstr "Toronto"
 
-#: patterns/home-store.php:445
+#: patterns/home-store.php:467
 msgid "Not sure where to"
 msgstr "Weet je niet waar je"
 
-#: patterns/home-store.php:445
+#: patterns/home-store.php:467
 msgid "start?"
 msgstr "moet beginnen?"
 
-#: patterns/home-store.php:449
+#: patterns/home-store.php:471
 msgid ""
 "A cleanser, serum and moisturiser in travel sizes: a complete routine in "
 "three steps."
-msgstr "Een reiniger, serum en moisturiser in reisformaat: een complete routine in drie stappen."
+msgstr ""
+"Een reiniger, serum en moisturiser in reisformaat: een complete routine in "
+"drie stappen."
 
-#: patterns/home-store.php:454
+#: patterns/home-store.php:476
 msgid "Shop the kit"
 msgstr "Bekijk de set"
 
-#: patterns/page-about.php
+#: patterns/page-about.php:3
 msgctxt "Pattern title"
 msgid "About"
 msgstr "Over ons"
 
-#: patterns/page-about.php
+#: patterns/page-about.php:8
 msgctxt "Pattern description"
 msgid ""
 "An About page built from core blocks: introduction, image and story, three "
@@ -569,12 +849,12 @@ msgstr "Meer weten?"
 msgid "Get in touch"
 msgstr "Neem contact op"
 
-#: patterns/page-contact.php
+#: patterns/page-contact.php:3
 msgctxt "Pattern title"
 msgid "Contact"
 msgstr "Contact"
 
-#: patterns/page-contact.php
+#: patterns/page-contact.php:8
 msgctxt "Pattern description"
 msgid ""
 "A Contact page built from core blocks: introduction, address, email and "
@@ -619,12 +899,12 @@ msgstr "Stuur een bericht"
 msgid "Replace this text with the block from your contact form plugin."
 msgstr "Vervang deze tekst door het blok van je contactformulier-plugin."
 
-#: patterns/page-faq.php
+#: patterns/page-faq.php:3
 msgctxt "Pattern title"
 msgid "FAQ"
 msgstr "Veelgestelde vragen"
 
-#: patterns/page-faq.php
+#: patterns/page-faq.php:8
 msgctxt "Pattern description"
 msgid ""
 "A frequently asked questions page built from core Details blocks, with a "
@@ -879,6 +1159,21 @@ msgstr "Pagina met titel"
 msgctxt "Custom template name"
 msgid "Page (Dark Header)"
 msgstr "Pagina (donkere koptekst)"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Sticky Buy Box)"
+msgstr "Product (meescrollend koopblok)"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Wide Gallery)"
+msgstr "Product (brede galerij)"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Product (Slider Gallery)"
+msgstr "Product (galerij met slider)"
 
 #: theme.json
 msgctxt "Template part name"
