@@ -9,7 +9,10 @@ All notable changes to Winespring are documented in this file. Winespring was cr
 - **Second photo on hover.** Product cards fade in the first gallery image on hover or keyboard focus.
   The `winespring_product_hover_image` filter turns it off.
 - **Color dots on product cards.** Variable products show their colors under the price when WooCommerce's
-  color swatches for attributes are in use.
+  color swatches for attributes are in use. Picking a color shows that variation's photo on the card,
+  without JavaScript and also by keyboard.
+- **Ratings on product cards.** The shop, product search and related products show the stars, average and
+  number of reviews of products that have any.
 
 ### Changed
 - **Product page details sit in the buy box.** On all four single-product templates the description and
