@@ -3,7 +3,7 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
-## [Unreleased]
+## [1.13.0] - 2026-12-24
 
 ### Added
 - **Second photo on hover.** Product cards fade in the first gallery image on hover or keyboard focus.
@@ -20,6 +20,7 @@ All notable changes to Winespring are documented in this file. Winespring was cr
   and four related products below. The default template gives the gallery more room and pins the buy box.
 - Shop and product search listings use 4:5 photos and larger prices.
 - Store Home says free shipping starts at $75, as Shop Home already did.
+- The Dutch translation is complete again, now including the Shop Home pattern.
 
 ### Fixed
 - **Child themes can replace the header, footer and announcement bar.** The templates no longer name
