@@ -48,7 +48,7 @@ $kit_url  = $kit ? get_permalink( $kit ) : $shop_url;
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"32px"}}},"textColor":"secondary","fontSize":"small"} -->
-<p class="has-secondary-color has-text-color has-small-font-size" style="margin-top:32px">✓ <?php esc_html_e( 'Free shipping over $50', 'winespring' ); ?>&nbsp;&nbsp;&nbsp;✓ <?php esc_html_e( '30-day returns', 'winespring' ); ?></p>
+<p class="has-secondary-color has-text-color has-small-font-size" style="margin-top:32px">✓ <?php esc_html_e( 'Free shipping over $75', 'winespring' ); ?>&nbsp;&nbsp;&nbsp;✓ <?php esc_html_e( '30-day returns', 'winespring' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -81,7 +81,7 @@ $kit_url  = $kit ? get_permalink( $kit ) : $shop_url;
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Free shipping over $50', 'winespring' ); ?></p>
+<p><?php esc_html_e( 'Free shipping over $75', 'winespring' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

@@ -242,8 +242,8 @@ msgid "Browse kits"
 msgstr "Bekijk de kits"
 
 #: patterns/home-store.php:51 patterns/home-store.php:83
-msgid "Free shipping over $50"
-msgstr "Gratis verzending vanaf $50"
+msgid "Free shipping over $75"
+msgstr "Gratis verzending vanaf $75"
 
 #: patterns/home-store.php:51 patterns/home-store.php:93
 msgid "30-day returns"

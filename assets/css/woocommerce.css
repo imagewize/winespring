@@ -19,6 +19,7 @@
  * 10. Product grid
  * 11. Sort dropdown
  * 12. Product badges
+ * 13. Product page details
  */
 
 /* -------------------------------------------------------------------------
@@ -54,7 +55,8 @@
 	border-radius: var(--wp--preset--border-radius--md);
 }
 
-.wp-block-woocommerce-product-image-gallery span.onsale {
+/* The class is repeated to outrank WooCommerce's own offset. */
+.wp-block-woocommerce-product-image-gallery.wp-block-woocommerce-product-image-gallery span.onsale {
 	background-color: var(--wp--preset--color--primary);
 	border-radius: var(--wp--preset--border-radius--pill);
 	color: var(--wp--preset--color--base);
@@ -83,6 +85,7 @@
  * stick within.
  */
 @media (min-width: 782px) {
+	.winespring-pdp--default > .wp-block-column:last-child,
 	.winespring-pdp--sticky-buy-box > .wp-block-column:last-child,
 	.winespring-pdp--wide-gallery > .wp-block-column:last-child,
 	.winespring-pdp--slider-gallery > .wp-block-column:last-child {
@@ -92,7 +95,8 @@
 	}
 }
 
-/* WooCommerce caps the gallery block at 512px; the wide variant lifts the cap. */
+/* WooCommerce caps the gallery block at 512px; these layouts lift the cap. */
+.woocommerce .winespring-pdp--default .wp-block-woocommerce-product-image-gallery,
 .woocommerce .winespring-pdp--wide-gallery .wp-block-woocommerce-product-image-gallery,
 .woocommerce .winespring-pdp--slider-gallery .wp-block-woocommerce-product-image-gallery {
 	max-width: none;
@@ -100,6 +104,7 @@
 
 /* Admin bar pushes the viewport top down by 32px. */
 @media (min-width: 782px) {
+	.admin-bar .winespring-pdp--default > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--sticky-buy-box > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--wide-gallery > .wp-block-column:last-child,
 	.admin-bar .winespring-pdp--slider-gallery > .wp-block-column:last-child {
@@ -551,9 +556,115 @@
 	border-color: var(--wp--preset--color--sand-deep);
 }
 
-/* The image sits flush with the card's edges; everything below it gets the card's inline padding. */
-.wc-block-product-template__responsive .wc-block-product :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button) {
+/* The image sits flush with the card's edges; everything directly below it gets the card's inline padding. */
+.wc-block-product-template__responsive .wc-block-product > :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button, .winespring-dots, .wc-block-components-product-rating) {
 	padding-inline: var(--wp--preset--spacing--medium);
+}
+
+/* A second photo fades in on hover where the product has one. */
+.wc-block-product .winespring-hover-image {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	opacity: 0;
+	position: absolute;
+	transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+	width: 100%;
+}
+
+.wc-block-product:is(:hover, :has(:focus-visible)) .winespring-hover-image {
+	opacity: 1;
+}
+
+/* The photo of the color picked with the dots below; it lies over the hover photo. */
+.wc-block-product .winespring-color-image {
+	display: none;
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.wc-block-product:has(.winespring-dots li:nth-child(1) input:checked) .winespring-color-image--1,
+.wc-block-product:has(.winespring-dots li:nth-child(2) input:checked) .winespring-color-image--2,
+.wc-block-product:has(.winespring-dots li:nth-child(3) input:checked) .winespring-color-image--3,
+.wc-block-product:has(.winespring-dots li:nth-child(4) input:checked) .winespring-color-image--4,
+.wc-block-product:has(.winespring-dots li:nth-child(5) input:checked) .winespring-color-image--5,
+.wc-block-product:has(.winespring-dots li:nth-child(6) input:checked) .winespring-color-image--6,
+.wc-block-product:has(.winespring-dots li:nth-child(7) input:checked) .winespring-color-image--7,
+.wc-block-product:has(.winespring-dots li:nth-child(8) input:checked) .winespring-color-image--8 {
+	display: block;
+}
+
+.winespring-dots {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
+	margin: var(--wp--preset--spacing--2-x-small) 0 0 -0.28rem; /* The dots, not their click areas, line up with the text. */
+	padding: 0;
+}
+
+.winespring-dots li,
+.winespring-dots label {
+	align-items: center;
+	display: flex;
+	height: 1.5rem;
+	justify-content: center;
+	position: relative;
+	width: 1.5rem;
+}
+
+.winespring-dots label {
+	cursor: pointer;
+}
+
+/* Invisible but still there for the keyboard and screen readers. */
+.winespring-dots input {
+	appearance: none;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+}
+
+.winespring-dots__dot {
+	border: 1px solid var(--wp--custom--color--control-border);
+	border-radius: 50%;
+	height: 0.95rem;
+	width: 0.95rem;
+}
+
+.winespring-dots input:checked + .winespring-dots__dot {
+	outline: 1px solid currentColor;
+	outline-offset: 2px;
+}
+
+.winespring-dots input:focus-visible + .winespring-dots__dot {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Rating on product cards: small stars with the average and number of reviews. */
+.wc-block-product > .wc-block-components-product-rating {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.15rem 0.4rem;
+	margin: var(--wp--preset--spacing--2-x-small) 0 var(--wp--preset--spacing--small);
+}
+
+.winespring-card-rating {
+	color: var(--wp--preset--color--secondary);
+	font-size: var(--wp--preset--font-size--x-small);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wc-block-product .winespring-hover-image {
+		transition: none;
+	}
 }
 
 .wc-block-product-template__responsive .wc-block-product .wc-block-components-product-button {
@@ -638,4 +749,58 @@
 	color: var(--wp--preset--color--contrast);
 	background: var(--wp--preset--color--tertiary);
 	border: 1px solid var(--wp--preset--color--border-light);
+}
+
+/* -------------------------------------------------------------------------
+ * 13. Product page details
+ * ------------------------------------------------------------------------- */
+
+.winespring-pdp__cat {
+	letter-spacing: 0.02em;
+}
+
+.winespring-pdp__cat a {
+	color: inherit;
+}
+
+/* Description and specifications as hairline accordions under the button. */
+.winespring-pdp__details details {
+	border-top: 1px solid var(--wp--preset--color--border-light);
+	margin: 0;
+	padding: var(--wp--preset--spacing--small) 0;
+}
+
+.winespring-pdp__details summary {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	font-weight: 600;
+	justify-content: space-between;
+	list-style: none;
+}
+
+.winespring-pdp__details summary::-webkit-details-marker {
+	display: none;
+}
+
+.winespring-pdp__details summary::after {
+	content: "+";
+	font-size: 1.4em;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.winespring-pdp__details details[open] > summary::after {
+	content: "\2212";
+}
+
+/* No attributes, weight or size: nothing to specify, so no empty accordion. */
+.winespring-pdp__details details:not(:has(> :not(summary))) {
+	display: none;
+}
+
+/* Color swatches in the variation picker. */
+.wp-block-woocommerce-add-to-cart-with-options .wc-block-product-filter-chips.is-style-swatch .wc-block-product-filter-chips__swatch {
+	height: 1.75rem;
+	width: 1.75rem;
 }

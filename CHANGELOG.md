@@ -3,6 +3,32 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
+## [Unreleased]
+
+### Added
+- **Second photo on hover.** Product cards fade in the first gallery image on hover or keyboard focus.
+  The `winespring_product_hover_image` filter turns it off.
+- **Color dots on product cards.** Variable products show their colors under the price when WooCommerce's
+  color swatches for attributes are in use. Picking a color shows that variation's photo on the card,
+  without JavaScript and also by keyboard.
+- **Ratings on product cards.** The shop, product search and related products show the stars, average and
+  number of reviews of products that have any.
+
+### Changed
+- **Product page details sit in the buy box.** On all four single-product templates the description and
+  specifications are now accordions below the add-to-cart button, with the category above a larger title
+  and four related products below. The default template gives the gallery more room and pins the buy box.
+- Shop and product search listings use 4:5 photos and larger prices.
+- Store Home says free shipping starts at $75, as Shop Home already did.
+
+### Fixed
+- **Child themes can replace the header, footer and announcement bar.** The templates no longer name
+  `winespring` as the theme of these parts, which left child themes without a header and footer.
+- Sale badges on variable products show the largest discount of a single variation, instead of comparing
+  prices that could belong to different variations.
+- The product gallery shows the same percentage badge as the product cards, and it no longer hangs off
+  the photo.
+
 ## [1.12.0] - 2026-12-11
 
 ### Added
