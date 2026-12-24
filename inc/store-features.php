@@ -36,8 +36,21 @@ function winespring_sale_badge_text( $text, $product ) {
 	}
 
 	if ( $product->is_type( 'variable' ) ) {
-		$regular = $product->get_variation_regular_price( 'max' );
-		$sale    = $product->get_variation_sale_price( 'max' );
+		// The variation with the largest discount, so a sale on one size shows too.
+		$prices  = $product->get_variation_prices();
+		$regular = 0;
+		$sale    = 0;
+		$best    = 0;
+
+		foreach ( $prices['regular_price'] as $id => $price ) {
+			$discount = (float) $price > 0 ? 1 - (float) $prices['price'][ $id ] / (float) $price : 0;
+
+			if ( $discount > $best ) {
+				$best    = $discount;
+				$regular = $price;
+				$sale    = $prices['price'][ $id ];
+			}
+		}
 	} else {
 		$regular = $product->get_regular_price();
 		$sale    = $product->get_sale_price();
@@ -47,10 +60,9 @@ function winespring_sale_badge_text( $text, $product ) {
 	 * Filters the price the percentage is measured against. Return the lowest
 	 * price of the previous 30 days to match the EU price-reduction rule.
 	 *
-	 * For a variable product the default is the highest variation regular
-	 * price, compared with the highest variation sale price; the two can come
-	 * from different variations. A reference price returned here applies to
-	 * the whole product, not to a single variation.
+	 * For a variable product the default is the regular price of the variation
+	 * with the largest discount, compared with that variation's sale price. A
+	 * reference price returned here applies to the whole product.
 	 *
 	 * @param string|float $reference Reference price. Default: the regular price.
 	 * @param \WC_Product  $product   Product.
@@ -122,3 +134,17 @@ function winespring_product_image_badges( $content, $parsed, $block ) {
 	return preg_replace( '/^(\s*<div[^>]*>)/', '$1' . $html, $content, 1 );
 }
 add_filter( 'render_block_woocommerce/product-image', __NAMESPACE__ . '\winespring_product_image_badges', 10, 3 );
+
+/**
+ * Use the same badge text on the classic product gallery, which prints its own
+ * "Sale!" flash instead of the sale badge block.
+ *
+ * @param string      $html    Flash markup.
+ * @param \WP_Post    $post    Post.
+ * @param \WC_Product $product Product.
+ * @return string Flash markup.
+ */
+function winespring_sale_flash( $html, $post, $product ) {
+	return '<span class="onsale">' . esc_html( winespring_sale_badge_text( __( 'Sale', 'winespring' ), $product ) ) . '</span>';
+}
+add_filter( 'woocommerce_sale_flash', __NAMESPACE__ . '\winespring_sale_flash', 10, 3 );

@@ -54,7 +54,8 @@
 	border-radius: var(--wp--preset--border-radius--md);
 }
 
-.wp-block-woocommerce-product-image-gallery span.onsale {
+/* The class is repeated to outrank WooCommerce's own offset. */
+.wp-block-woocommerce-product-image-gallery.wp-block-woocommerce-product-image-gallery span.onsale {
 	background-color: var(--wp--preset--color--primary);
 	border-radius: var(--wp--preset--border-radius--pill);
 	color: var(--wp--preset--color--base);
