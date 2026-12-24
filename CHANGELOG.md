@@ -3,6 +3,12 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
+## [Unreleased]
+
+### Added
+- Color dots on product cards carry their attribute and value, so Aludra's quick view starts with the color picked on the card.
+- Aludra's quick view and search panels get the same rounded corners as the product cards.
+
 ## [1.13.0] - 2026-12-24
 
 ### Added
