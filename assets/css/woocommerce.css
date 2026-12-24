@@ -552,9 +552,45 @@
 	border-color: var(--wp--preset--color--sand-deep);
 }
 
-/* The image sits flush with the card's edges; everything below it gets the card's inline padding. */
-.wc-block-product-template__responsive .wc-block-product :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button) {
+/* The image sits flush with the card's edges; everything directly below it gets the card's inline padding. */
+.wc-block-product-template__responsive .wc-block-product > :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button, .winespring-dots) {
 	padding-inline: var(--wp--preset--spacing--medium);
+}
+
+/* A second photo fades in on hover where the product has one. */
+.wc-block-product .winespring-hover-image {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	opacity: 0;
+	position: absolute;
+	transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+	width: 100%;
+}
+
+.wc-block-product:is(:hover, :focus-within) .winespring-hover-image {
+	opacity: 1;
+}
+
+.winespring-dots {
+	display: flex;
+	gap: 0.4rem;
+	list-style: none;
+	margin: var(--wp--preset--spacing--x-small) 0 0;
+	padding: 0;
+}
+
+.winespring-dots li {
+	border: 1px solid var(--wp--custom--color--control-border);
+	border-radius: 50%;
+	height: 0.95rem;
+	width: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wc-block-product .winespring-hover-image {
+		transition: none;
+	}
 }
 
 .wc-block-product-template__responsive .wc-block-product .wc-block-components-product-button {

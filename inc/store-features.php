@@ -1,6 +1,6 @@
 <?php
 /**
- * Store features: product badges.
+ * Store features: product badges, hover image and color dots.
  *
  * @package Winespring
  * @since   1.5.0
@@ -148,3 +148,92 @@ function winespring_sale_flash( $html, $post, $product ) {
 	return '<span class="onsale">' . esc_html( winespring_sale_badge_text( __( 'Sale', 'winespring' ), $product ) ) . '</span>';
 }
 add_filter( 'woocommerce_sale_flash', __NAMESPACE__ . '\winespring_sale_flash', 10, 3 );
+
+/**
+ * Add the first gallery photo to product cards; the stylesheet fades it in on
+ * hover. Decorative, so it has an empty alt text.
+ *
+ * @param string    $content Rendered block.
+ * @param array     $parsed  Parsed block.
+ * @param \WP_Block $block   Block instance.
+ * @return string Block with the second image.
+ */
+function winespring_product_hover_image( $content, $parsed, $block ) {
+	$product = ! empty( $block->context['postId'] ) ? wc_get_product( $block->context['postId'] ) : false;
+	$images  = $product ? $product->get_gallery_image_ids() : array();
+
+	/**
+	 * Filters whether product cards show a second photo on hover.
+	 *
+	 * @param bool              $show    Whether to show it. Default true.
+	 * @param \WC_Product|false $product Product.
+	 */
+	if ( ! $images || empty( $parsed['attrs']['isDescendentOfQueryLoop'] ) || ! apply_filters( 'winespring_product_hover_image', true, $product ) ) {
+		return $content;
+	}
+
+	$image = wp_get_attachment_image(
+		$images[0],
+		'woocommerce_single',
+		false,
+		array(
+			'class'   => 'winespring-hover-image',
+			'alt'     => '',
+			'loading' => 'lazy',
+			'sizes'   => '(min-width: 1024px) 25vw, 50vw',
+		)
+	);
+
+	// Straight after the main image, inside the link.
+	return preg_replace_callback(
+		'/<img[^>]*data-testid="product-image"[^>]*>/',
+		static function ( $matches ) use ( $image ) {
+			return $matches[0] . $image;
+		},
+		$content,
+		1
+	);
+}
+add_filter( 'render_block_woocommerce/product-image', __NAMESPACE__ . '\winespring_product_hover_image', 10, 3 );
+
+/**
+ * Show a product's colors as dots under the price on product cards.
+ *
+ * Reads the color saved on attribute terms by WooCommerce's "Color swatches for
+ * attributes" feature. Without it there are no colors, and nothing is added.
+ *
+ * @param string    $content Rendered block.
+ * @param array     $parsed  Parsed block.
+ * @param \WP_Block $block   Block instance.
+ * @return string Block with color dots.
+ */
+function winespring_product_color_dots( $content, $parsed, $block ) {
+	if ( empty( $parsed['attrs']['isDescendentOfQueryLoop'] ) || empty( $block->context['postId'] ) ) {
+		return $content;
+	}
+
+	$product = wc_get_product( $block->context['postId'] );
+
+	if ( ! $product || ! $product->is_type( 'variable' ) ) {
+		return $content;
+	}
+
+	$dots = '';
+
+	foreach ( $product->get_attributes() as $attribute ) {
+		if ( ! $attribute->is_taxonomy() || ! $attribute->get_variation() ) {
+			continue;
+		}
+
+		foreach ( (array) $attribute->get_terms() as $term ) {
+			$color = sanitize_hex_color( get_term_meta( $term->term_id, 'color', true ) );
+
+			if ( $color ) {
+				$dots .= '<li style="background-color:' . esc_attr( $color ) . '"><span class="screen-reader-text">' . esc_html( $term->name ) . '</span></li>';
+			}
+		}
+	}
+
+	return $dots ? $content . '<ul class="winespring-dots" aria-label="' . esc_attr__( 'Available colors', 'winespring' ) . '">' . $dots . '</ul>' : $content;
+}
+add_filter( 'render_block_woocommerce/product-price', __NAMESPACE__ . '\winespring_product_color_dots', 10, 3 );
