@@ -1,6 +1,6 @@
 <?php
 /**
- * Store features: product badges, hover image and color dots.
+ * Store features: product badges, hover image, color dots and card ratings.
  *
  * @package Winespring
  * @since   1.5.0
@@ -345,3 +345,30 @@ function winespring_product_color_dots( $content, $parsed, $block ) {
 	return $content . '<ul class="winespring-dots" role="group" aria-label="' . esc_attr( $label ) . '">' . $dots . '</ul>';
 }
 add_filter( 'render_block_woocommerce/product-price', __NAMESPACE__ . '\winespring_product_color_dots', 10, 3 );
+
+/**
+ * Print the average rating and number of reviews beside the stars on product
+ * cards. The stars already have a text alternative, so this is hidden from
+ * screen readers.
+ *
+ * @param string    $content Rendered block; empty for a product without reviews.
+ * @param array     $parsed  Parsed block.
+ * @param \WP_Block $block   Block instance.
+ * @return string Block with the figures.
+ */
+function winespring_product_card_rating( $content, $parsed, $block ) {
+	if ( ! trim( $content ) || empty( $parsed['attrs']['isDescendentOfQueryLoop'] ) || empty( $block->context['postId'] ) ) {
+		return $content;
+	}
+
+	$product = wc_get_product( $block->context['postId'] );
+
+	if ( ! $product ) {
+		return $content;
+	}
+
+	$figures = '<span class="winespring-card-rating" aria-hidden="true">' . esc_html( wc_format_decimal( $product->get_average_rating(), 1 ) . ' (' . $product->get_review_count() . ')' ) . '</span>';
+
+	return preg_replace( '/<\/div>\s*$/', $figures . '</div>', $content, 1 );
+}
+add_filter( 'render_block_woocommerce/product-rating', __NAMESPACE__ . '\winespring_product_card_rating', 10, 3 );

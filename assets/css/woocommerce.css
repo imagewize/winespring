@@ -557,7 +557,7 @@
 }
 
 /* The image sits flush with the card's edges; everything directly below it gets the card's inline padding. */
-.wc-block-product-template__responsive .wc-block-product > :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button, .winespring-dots) {
+.wc-block-product-template__responsive .wc-block-product > :is(.wp-block-post-title, .wp-block-woocommerce-product-price, .wc-block-components-product-button, .winespring-dots, .wc-block-components-product-rating) {
 	padding-inline: var(--wp--preset--spacing--medium);
 }
 
@@ -643,6 +643,22 @@
 .winespring-dots input:focus-visible + .winespring-dots__dot {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
+}
+
+/* Rating on product cards: small stars with the average and number of reviews. */
+.wc-block-product > .wc-block-components-product-rating {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.15rem 0.4rem;
+	margin: var(--wp--preset--spacing--2-x-small) 0 var(--wp--preset--spacing--small);
+}
+
+.winespring-card-rating {
+	color: var(--wp--preset--color--secondary);
+	font-size: var(--wp--preset--font-size--x-small);
+	line-height: 1;
+	white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
