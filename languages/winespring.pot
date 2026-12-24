@@ -478,7 +478,7 @@ msgstr ""
 
 #: patterns/home-store.php:51
 #: patterns/home-store.php:84
-msgid "Free shipping over $50"
+msgid "Free shipping over $75"
 msgstr ""
 
 #: patterns/home-store.php:59
