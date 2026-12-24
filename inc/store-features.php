@@ -203,7 +203,7 @@ add_filter( 'render_block_woocommerce/product-image', __NAMESPACE__ . '\winespri
  * attributes" feature. Without it there are no colors.
  *
  * @param \WC_Product|false $product Product.
- * @return array[] List of arrays with name, color and image (attachment ID, or 0).
+ * @return array[] List of arrays with name, color, image (attachment ID, or 0), attribute and value.
  */
 function winespring_product_colors( $product ) {
 	static $cache = array();
@@ -230,9 +230,11 @@ function winespring_product_colors( $product ) {
 
 			if ( $color ) {
 				$colors[ $taxonomy . ':' . $term->slug ] = array(
-					'name'  => $term->name,
-					'color' => $color,
-					'image' => 0,
+					'name'      => $term->name,
+					'color'     => $color,
+					'image'     => 0,
+					'attribute' => $taxonomy,
+					'value'     => $term->slug,
 				);
 			}
 		}
@@ -333,7 +335,8 @@ function winespring_product_color_dots( $content, $parsed, $block ) {
 
 		// The stylesheet has rules for the first eight photos.
 		if ( $color['image'] && $index < 8 ) {
-			$dot = '<label title="' . esc_attr( $color['name'] ) . '"><input type="radio" name="' . esc_attr( $name ) . '">' . $dot . '</label>';
+			// Aludra's quick view reads the attribute and value to start with the picked color.
+			$dot = '<label title="' . esc_attr( $color['name'] ) . '"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $color['value'] ) . '" data-attribute="' . esc_attr( wc_variation_attribute_name( $color['attribute'] ) ) . '">' . $dot . '</label>';
 		}
 
 		$dots .= '<li>' . $dot . '</li>';

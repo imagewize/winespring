@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T07:35:13+00:00\n"
-"Project-Id-Version: Winespring 1.13.0\n"
+"POT-Creation-Date: 2026-12-24T08:18:59+00:00\n"
+"Project-Id-Version: Winespring 1.14.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/winespring\n"
 "X-Domain: winespring\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -105,7 +105,7 @@ msgid "Sale"
 msgstr ""
 
 #. translators: %s: product name.
-#: inc/store-features.php:343
+#: inc/store-features.php:346
 #, php-format
 msgid "Available colors: %s"
 msgstr ""
