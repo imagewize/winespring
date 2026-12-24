@@ -4,7 +4,7 @@ Tags: e-commerce, full-site-editing, custom-menu, editor-style, featured-images,
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.14.0
+Stable tag: 1.14.1
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,9 @@ remove either one in the Site Editor.
 4. Install and activate WooCommerce for store functionality.
 
 == Changelog ==
+
+= 1.14.1 =
+* Fixed: 1.14.0 was published with the code of 1.13.0. This version has the changes listed under 1.14.0.
 
 = 1.14.0 =
 * Added: support for Aludra's quick view and search panels (Aludra 2.47.0 or later). Quick view starts with the color picked on the product card, and the panels get the theme's rounded corners.
