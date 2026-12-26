@@ -713,8 +713,14 @@ body .winespring-header--dark .wp-block-site-logo {
  *
  * Without this the full block gap lands between a heading and its own first
  * paragraph, and the heading reads as belonging to the text above it.
+ *
+ * `.entry-content` is only added on the site; the second selector is the same
+ * rule for the editor. WordPress loads its own `.is-layout-flex > *` margin
+ * reset after this file there, so `body` adds just enough weight to win, and
+ * `:where()` adds none, so block styles still override it as on the site.
  */
-.entry-content :is(h2, h3, h4, h5, h6) + * {
+.entry-content :is(h2, h3, h4, h5, h6) + *,
+body:where(.editor-styles-wrapper) .wp-block-post-content :is(h2, h3, h4, h5, h6) + * {
 	margin-block-start: var(--wp--preset--spacing--small);
 }
 
@@ -726,6 +732,10 @@ body .winespring-header--dark .wp-block-site-logo {
  * the two-column collapse) and pseudo-elements live here because theme.json
  * cannot express them; colours and type reference the presets as everywhere
  * else.
+ *
+ * The editor has no `.single` body class. There, `.editor-styles-wrapper`
+ * stands in for it on the theme's own classes, and `.post-type-post` on the
+ * post body, so the editor matches the site.
  * ------------------------------------------------------------------------- */
 
 /* 6.1 Post meta line
@@ -795,7 +805,7 @@ body .winespring-header--dark .wp-block-site-logo {
  * class and the positioning lives here. The offset clears the sticky masthead
  * (~66px) plus a little breathing room.
  */
-.single .winespring-sidebar__sticky {
+:is(.single, .editor-styles-wrapper) .winespring-sidebar__sticky {
 	position: sticky;
 	top: 5.5rem;
 }
@@ -807,11 +817,11 @@ body .winespring-header--dark .wp-block-site-logo {
  * (nothing to stick against in a single column) and sits below the article.
  */
 @media (max-width: 980px) {
-	.single .winespring-article > .wp-block-column {
+	:is(.single, .editor-styles-wrapper) .winespring-article > .wp-block-column {
 		flex-basis: 100%;
 	}
 
-	.single .winespring-sidebar__sticky {
+	:is(.single, .editor-styles-wrapper) .winespring-sidebar__sticky {
 		position: static;
 	}
 }
@@ -824,7 +834,8 @@ body .winespring-header--dark .wp-block-site-logo {
  * that need element or pseudo selectors: a display-face pull quote, primary
  * list markers, and a drop cap on a post that opens with a paragraph.
  */
-.single .entry-content blockquote {
+.single .entry-content blockquote,
+.post-type-post .wp-block-post-content blockquote {
 	border-left: 3px solid var(--wp--preset--color--primary);
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--large);
@@ -835,7 +846,8 @@ body .winespring-header--dark .wp-block-site-logo {
 	padding: var(--wp--preset--spacing--small) 0 var(--wp--preset--spacing--small) var(--wp--preset--spacing--medium);
 }
 
-.single .entry-content li::marker {
+.single .entry-content li::marker,
+.post-type-post .wp-block-post-content li::marker {
 	color: var(--wp--preset--color--primary);
 }
 
@@ -844,7 +856,8 @@ body .winespring-header--dark .wp-block-site-logo {
  * rather than `:first-of-type`, so a post opening with a heading, list or
  * image is left alone rather than having a paragraph further down capitalised.
  */
-.single .entry-content > p:first-child::first-letter {
+.single .entry-content > p:first-child::first-letter,
+.post-type-post .wp-block-post-content > p:first-child::first-letter {
 	color: var(--wp--preset--color--primary);
 	float: left;
 	font-family: var(--wp--preset--font-family--display);
@@ -858,13 +871,13 @@ body .winespring-header--dark .wp-block-site-logo {
  * ------------------------------------------------------------------------- */
 
 /* Tags render as mono outline pills (post-terms with an empty separator). */
-.single .winespring-tags {
+:is(.single, .editor-styles-wrapper) .winespring-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.4rem;
 }
 
-.single .winespring-tags a {
+:is(.single, .editor-styles-wrapper) .winespring-tags a {
 	border: 1px solid var(--wp--preset--color--border-light);
 	border-radius: 999px;
 	color: var(--wp--preset--color--secondary);
@@ -876,23 +889,23 @@ body .winespring-header--dark .wp-block-site-logo {
 	transition: border-color 0.14s, color 0.14s;
 }
 
-.single .winespring-tags a:hover {
+:is(.single, .editor-styles-wrapper) .winespring-tags a:hover {
 	border-color: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--primary);
 }
 
 /* The author card is core/post-author; background/padding/radius are block attrs. */
-.single .winespring-author-card {
+:is(.single, .editor-styles-wrapper) .winespring-author-card {
 	align-items: flex-start;
 	display: flex;
 	gap: var(--wp--preset--spacing--small);
 }
 
-.single .winespring-author-card .wp-block-post-author__avatar img {
+:is(.single, .editor-styles-wrapper) .winespring-author-card .wp-block-post-author__avatar img {
 	border-radius: 999px;
 }
 
-.single .winespring-author-card .wp-block-post-author__byline {
+:is(.single, .editor-styles-wrapper) .winespring-author-card .wp-block-post-author__byline {
 	color: var(--wp--preset--color--main-accent);
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--xx-small);
@@ -901,14 +914,14 @@ body .winespring-header--dark .wp-block-site-logo {
 	text-transform: uppercase;
 }
 
-.single .winespring-author-card .wp-block-post-author__name {
+:is(.single, .editor-styles-wrapper) .winespring-author-card .wp-block-post-author__name {
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--medium);
 	font-weight: 600;
 	margin: 0.15em 0 0.3em;
 }
 
-.single .winespring-author-card .wp-block-post-author__bio {
+:is(.single, .editor-styles-wrapper) .winespring-author-card .wp-block-post-author__bio {
 	color: var(--wp--preset--color--secondary);
 	font-size: var(--wp--preset--font-size--small);
 	margin: 0;
@@ -918,7 +931,7 @@ body .winespring-header--dark .wp-block-site-logo {
  * ------------------------------------------------------------------------- */
 
 /* A mono label with a hairline under it, distinct from the display headings. */
-.single .winespring-widget-title {
+:is(.single, .editor-styles-wrapper) .winespring-widget-title {
 	border-bottom: 1px solid var(--wp--preset--color--border-light);
 	color: var(--wp--preset--color--main-accent);
 	font-family: var(--wp--preset--font-family--mono);
@@ -930,22 +943,22 @@ body .winespring-header--dark .wp-block-site-logo {
 }
 
 /* Recent (core/latest-posts) — title over a mono date, hairline between items. */
-.single .winespring-mini-posts {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts {
 	list-style: none;
 	margin: 0;
 	padding-left: 0;
 }
 
-.single .winespring-mini-posts li {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts li {
 	border-bottom: 1px solid var(--wp--preset--color--border-light);
 	padding-block: var(--wp--preset--spacing--x-small);
 }
 
-.single .winespring-mini-posts li:last-child {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts li:last-child {
 	border-bottom: 0;
 }
 
-.single .winespring-mini-posts a {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts a {
 	color: var(--wp--preset--color--contrast);
 	display: block;
 	font-size: var(--wp--preset--font-size--small);
@@ -954,11 +967,11 @@ body .winespring-header--dark .wp-block-site-logo {
 	text-decoration: none;
 }
 
-.single .winespring-mini-posts a:hover {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts a:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.single .winespring-mini-posts .wp-block-latest-posts__post-date {
+:is(.single, .editor-styles-wrapper) .winespring-mini-posts .wp-block-latest-posts__post-date {
 	color: var(--wp--preset--color--main-accent);
 	display: block;
 	font-family: var(--wp--preset--font-family--mono);
@@ -968,28 +981,28 @@ body .winespring-header--dark .wp-block-site-logo {
 }
 
 /* Topics (core/categories) — a plain hairline-separated list. */
-.single .winespring-topics {
+:is(.single, .editor-styles-wrapper) .winespring-topics {
 	list-style: none;
 	margin: 0;
 	padding-left: 0;
 }
 
-.single .winespring-topics li {
+:is(.single, .editor-styles-wrapper) .winespring-topics li {
 	border-bottom: 1px solid var(--wp--preset--color--border-light);
 	padding-block: 0.3rem;
 }
 
-.single .winespring-topics li:last-child {
+:is(.single, .editor-styles-wrapper) .winespring-topics li:last-child {
 	border-bottom: 0;
 }
 
-.single .winespring-topics a {
+:is(.single, .editor-styles-wrapper) .winespring-topics a {
 	color: var(--wp--preset--color--secondary);
 	font-size: var(--wp--preset--font-size--small);
 	text-decoration: none;
 }
 
-.single .winespring-topics a:hover {
+:is(.single, .editor-styles-wrapper) .winespring-topics a:hover {
 	color: var(--wp--preset--color--primary);
 }
 
@@ -998,7 +1011,7 @@ body .winespring-header--dark .wp-block-site-logo {
  * The named-colour classes core emits carry `!important`, so the hover has to
  * as well to win — same idiom core's colour utility classes need.
  */
-.single .winespring-aside-cta .wp-block-button__link:hover {
+:is(.single, .editor-styles-wrapper) .winespring-aside-cta .wp-block-button__link:hover {
 	background-color: var(--wp--preset--color--white) !important;
 	color: var(--wp--preset--color--main) !important;
 }
@@ -1012,7 +1025,7 @@ body .winespring-header--dark .wp-block-site-logo {
  * text blocks carry their own inline padding. A card without a featured image
  * keeps its top spacing from the eyebrow's own top margin, so both cases read.
  */
-.single .winespring-related__grid .wp-block-post-template > li {
+:is(.single, .editor-styles-wrapper) .winespring-related__grid .wp-block-post-template > li {
 	background: var(--wp--preset--color--base);
 	border: 1px solid var(--wp--preset--color--border-light);
 	border-radius: var(--wp--preset--border-radius--lg);
@@ -1021,60 +1034,60 @@ body .winespring-header--dark .wp-block-site-logo {
 	transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
 }
 
-.single .winespring-related__grid .wp-block-post-template > li:hover {
+:is(.single, .editor-styles-wrapper) .winespring-related__grid .wp-block-post-template > li:hover {
 	border-color: var(--wp--preset--color--sand-deep);
 	box-shadow: 0 16px 32px -22px rgb(33 28 26 / 0.55);
 	transform: translateY(-3px);
 }
 
-.single .winespring-related__grid .wp-block-post-featured-image {
+:is(.single, .editor-styles-wrapper) .winespring-related__grid .wp-block-post-featured-image {
 	margin: 0;
 }
 
-.single .winespring-related__grid .wp-block-post-featured-image img {
+:is(.single, .editor-styles-wrapper) .winespring-related__grid .wp-block-post-featured-image img {
 	aspect-ratio: 16 / 10;
 	border-radius: 0;
 	object-fit: cover;
 	width: 100%;
 }
 
-.single .winespring-related__grid :is(.wp-block-post-terms, .wp-block-post-title, .wp-block-post-excerpt) {
+:is(.single, .editor-styles-wrapper) .winespring-related__grid :is(.wp-block-post-terms, .wp-block-post-title, .wp-block-post-excerpt) {
 	padding-inline: var(--wp--preset--spacing--medium);
 }
 
 /* 6.7 Comments
  * ------------------------------------------------------------------------- */
 
-.single .winespring-comments .wp-block-comment-template {
+:is(.single, .editor-styles-wrapper) .winespring-comments .wp-block-comment-template {
 	list-style: none;
 	margin-top: var(--wp--preset--spacing--large);
 	padding-left: 0;
 }
 
-.single .winespring-comments .wp-block-comment-template > li {
+:is(.single, .editor-styles-wrapper) .winespring-comments .wp-block-comment-template > li {
 	border-bottom: 1px solid var(--wp--preset--color--border-light);
 	padding-block: var(--wp--preset--spacing--medium);
 }
 
-.single .winespring-comments .wp-block-avatar img {
+:is(.single, .editor-styles-wrapper) .winespring-comments .wp-block-avatar img {
 	border-radius: 999px;
 }
 
-.single .winespring-comment__meta {
+:is(.single, .editor-styles-wrapper) .winespring-comment__meta {
 	gap: 0.6rem;
 }
 
-.single .winespring-comment__meta .wp-block-comment-author-name {
+:is(.single, .editor-styles-wrapper) .winespring-comment__meta .wp-block-comment-author-name {
 	font-family: var(--wp--preset--font-family--display);
 	font-weight: 600;
 }
 
-.single .winespring-comment__meta .wp-block-comment-author-name a {
+:is(.single, .editor-styles-wrapper) .winespring-comment__meta .wp-block-comment-author-name a {
 	text-decoration: none;
 }
 
-.single .winespring-comment__meta .wp-block-comment-date,
-.single .winespring-comment__meta .wp-block-comment-date a {
+:is(.single, .editor-styles-wrapper) .winespring-comment__meta .wp-block-comment-date,
+:is(.single, .editor-styles-wrapper) .winespring-comment__meta .wp-block-comment-date a {
 	color: var(--wp--preset--color--main-accent);
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--xx-small);
@@ -1089,7 +1102,7 @@ body .winespring-header--dark .wp-block-site-logo {
  * their labels the same mono treatment the sidebar widgets and meta line use,
  * so the form belongs to the design rather than the browser.
  */
-.single .winespring-comments .comment-form label {
+:is(.single, .editor-styles-wrapper) .winespring-comments .comment-form label {
 	color: var(--wp--preset--color--main-accent);
 	display: block;
 	font-family: var(--wp--preset--font-family--mono);
@@ -1099,7 +1112,7 @@ body .winespring-header--dark .wp-block-site-logo {
 	text-transform: uppercase;
 }
 
-.single .winespring-comments .comment-form :is(textarea, input[type="text"], input[type="email"], input[type="url"]) {
+:is(.single, .editor-styles-wrapper) .winespring-comments .comment-form :is(textarea, input[type="text"], input[type="email"], input[type="url"]) {
 	background: var(--wp--preset--color--base);
 	border: 1px solid var(--wp--custom--color--control-border);
 	border-radius: var(--wp--preset--border-radius--md);
@@ -1114,7 +1127,7 @@ body .winespring-header--dark .wp-block-site-logo {
 	width: 100%;
 }
 
-.single .winespring-comments .comment-form textarea {
+:is(.single, .editor-styles-wrapper) .winespring-comments .comment-form textarea {
 	min-height: 130px;
 	resize: vertical;
 }
@@ -1124,13 +1137,13 @@ body .winespring-header--dark .wp-block-site-logo {
  * field, and a real outline rather than the border swap this used to do — see
  * the matching note on the catalog sorting select in `woocommerce.css`.
  */
-.single .winespring-comments .comment-form :is(textarea, input[type="text"], input[type="email"], input[type="url"]):focus-visible {
+:is(.single, .editor-styles-wrapper) .winespring-comments .comment-form :is(textarea, input[type="text"], input[type="email"], input[type="url"]):focus-visible {
 	border-color: var(--wp--preset--color--primary);
 	outline: 2px solid var(--wp--preset--color--primary);
 	outline-offset: 2px;
 }
 
-.single .winespring-comments .comment-form ::placeholder {
+:is(.single, .editor-styles-wrapper) .winespring-comments .comment-form ::placeholder {
 	color: var(--wp--preset--color--main-accent);
 	opacity: 1;
 }
