@@ -4,7 +4,7 @@ Tags: e-commerce, full-site-editing, custom-menu, editor-style, featured-images,
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.14.1
+Stable tag: 1.14.2
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,9 @@ remove either one in the Site Editor.
 4. Install and activate WooCommerce for store functionality.
 
 == Changelog ==
+
+= 1.14.2 =
+* Fixed: the space under headings and the blog post styles are the same in the editor as on the site. The site itself looks the same.
 
 = 1.14.1 =
 * Fixed: 1.14.0 was published with the code of 1.13.0. This version has the changes listed under 1.14.0.
