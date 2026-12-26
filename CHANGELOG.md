@@ -3,6 +3,17 @@
 All notable changes to Winespring are documented in this file. Winespring was created from
 [Aviendha](https://github.com/imagewize/aviendha) 1.18.4; earlier history lives in that repository.
 
+## [1.14.2] - 2026-12-26
+
+### Fixed
+- **Spacing under headings in the editor.** The rule was scoped to `.entry-content`, a class
+  WordPress only adds on the site. The editor now gets it through its own selector.
+- **Blog post styles in the editor.** They were scoped to the `.single` body class, which the editor
+  does not have. The pull quote, list markers and drop cap now show in the post editor, and the
+  tags, author card, sidebar, related posts and comment form in the Single template.
+
+The site itself looks the same.
+
 ## [1.14.1] - 2026-12-24
 
 ### Fixed
